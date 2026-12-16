@@ -9,6 +9,36 @@ export default {
   ],
   theme: {
   	extend: {
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
   		animation: {
   			marquee: 'marquee var(--duration) linear infinite',
   			'marquee-vertical': 'marquee-vertical var(--duration) linear infinite',
@@ -149,6 +179,12 @@ export default {
 			}
   		},
   		fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'landing-mono': ['"Geist Mono"', 'monospace'],
   			unbounded: [
   				'var(--font-unbounded)'
   			],
@@ -157,6 +193,25 @@ export default {
   			]
   		},
   		colors: {
+        'landing-accent': '#5B3765',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A1C1D',
+        'light-surface': '#FAF8F6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EE',
+        'light-surface-container': '#EFEBE7',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#444749',
+        'light-outline': '#747779',
+        'light-outline-variant': '#D5CFC9',
+        'light-inverse-surface': '#111314',
+        'light-inverse-on-surface': '#EFF1F3',
+        'dark-on-surface': '#E0E3E5',
+        'dark-on-surface-variant': '#C4C7C9',
+        'dark-outline': '#8E9193',
+        'dark-outline-variant': '#444749',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			footerBg: '#0D0C0C',

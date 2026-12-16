@@ -1,0 +1,103 @@
+html:has(.landing),
+body:has(.landing) {
+  overflow-x: clip;
+}
+
+.landing .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.screenshots {
+  --slide-gap: 16px;
+  --slide-width: calc(100% - 48px);
+  position: relative;
+  width: calc(100% + 24px);
+  max-width: 368px;
+  margin-inline: auto;
+}
+
+.screenshot-slide {
+  grid-area: 1 / 1;
+  width: var(--slide-width);
+  transform: translateX(calc(var(--position) * (100% + var(--slide-gap)) + var(--drag, 0px)));
+}
+
+.screenshot-slide[data-position='-2'],
+.screenshot-slide[data-position='4'] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #carousel-track:not([data-dragging]) .screenshot-slide {
+    transition: transform 360ms ease-out;
+  }
+}
+
+.carousel-controls {
+  margin-top: 16px;
+  padding-right: 24px;
+  gap: 8px;
+}
+
+.carousel-arrow {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+#carousel-next {
+  order: 1;
+}
+
+@media (max-width: 767px) {
+  .screenshot-slide[aria-hidden='true'] > div:last-child {
+    visibility: hidden;
+  }
+  #carousel-track {
+    mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+  }
+}
+
+@media (max-width: 374px) {
+  .carousel-controls {
+    gap: 0;
+    padding-right: 0;
+  }
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .screenshots {
+    --slide-gap: 32px;
+    --slide-width: calc((100% - 2 * var(--slide-gap)) / 3);
+    --arrow-offset: -54px;
+    container-type: inline-size;
+    max-width: 100%;
+    width: calc(100vw - 120px);
+  }
+  .carousel-controls {
+    padding-right: 0;
+  }
+  .carousel-arrow {
+    position: absolute;
+    top: calc(min(320px, (100cqw - 64px) / 3) * 8 / 9);
+    transform: translateY(-50%);
+  }
+  #carousel-prev {
+    left: var(--arrow-offset);
+  }
+  #carousel-next {
+    right: var(--arrow-offset);
+  }
+}
