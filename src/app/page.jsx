@@ -3,82 +3,106 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import StructuredData from '@/components/StructuredData';
 import { siteMetadata } from '@/lib/site-metadata';
 import ScreenshotCarousel from '@/components/screenshot-carousel';
+import StoryPreview from '@/components/story-preview';
 import './landing.css';
+const testingForm =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdHFDpsyU0t6PlaXEkbHX-pwF_y7icuPJeOHyGHMDpe11XigQ/viewform';
 
 export async function generateMetadata() {
   const metadata = await siteMetadata();
-  const title = 'Monadic DNA | Genetic Insights Without Compromise';
+  const title = 'Monadic DNA | Explore your DNA privately';
+  const description =
+    'Explore your traits on your own device without giving us your name, opening an account or uploading your DNA file. Ask private AI about your results.';
   return {
     ...metadata,
     title,
-    openGraph: { ...metadata.openGraph, title },
-    twitter: { ...metadata.twitter, title },
+    description,
+    openGraph: { ...metadata.openGraph, title, description },
+    twitter: { ...metadata.twitter, title, description },
   };
 }
 
 function PlatformLinks({ hero = false }) {
   return (
-    <div
-      className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start' : ''}`}
-    >
-      <a
-        href="https://play.google.com/store/apps/details?id=com.monadicdna.explorer"
-        aria-label="Get it on Google Play"
-        className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+    <>
+      <div
+        className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start' : ''}`}
       >
-        <svg
-          width="20"
-          height="22"
-          viewBox="0 0 24 26"
-          fill="none"
-          aria-hidden="true"
-          className="shrink-0"
+        <a
+          href="https://play.google.com/store/apps/details?id=com.monadicdna.explorer"
+          aria-label="Get it on Google Play"
+          className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
-          <path
-            d="M1.5 1.2C1.18 1.54 1 2.06 1 2.74V23.26C1 23.94 1.18 24.46 1.5 24.8L1.6 24.9L13.1 13.4V13.14V12.88L1.6 1.1L1.5 1.2Z"
-            fill="currentColor"
-            fillOpacity="0.9"
-          ></path>
-          <path
-            d="M16.92 17.24L13.1 13.4V13.14V12.88L16.93 9.05L17.02 9.1L21.55 11.68C22.84 12.41 22.84 13.62 21.55 14.36L17.02 16.94L16.92 17.24Z"
-            fill="currentColor"
-            fillOpacity="0.7"
-          ></path>
-          <path
-            d="M17.02 16.94L13.1 13L1.5 24.6C1.93 25.06 2.64 25.12 3.44 24.66L17.02 16.94Z"
-            fill="currentColor"
-            fillOpacity="0.55"
-          ></path>
-          <path
-            d="M17.02 9.1L3.44 1.38C2.64 0.92 1.93 0.98 1.5 1.44L13.1 13.04L17.02 9.1Z"
-            fill="currentColor"
-            fillOpacity="0.8"
-          ></path>
-        </svg>
-        <span className="flex flex-col items-start leading-none text-left">
-          <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
-            GET IT ON
+          <svg
+            width="20"
+            height="22"
+            viewBox="0 0 24 26"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path
+              d="M1.5 1.2C1.18 1.54 1 2.06 1 2.74V23.26C1 23.94 1.18 24.46 1.5 24.8L1.6 24.9L13.1 13.4V13.14V12.88L1.6 1.1L1.5 1.2Z"
+              fill="currentColor"
+              fillOpacity="0.9"
+            ></path>
+            <path
+              d="M16.92 17.24L13.1 13.4V13.14V12.88L16.93 9.05L17.02 9.1L21.55 11.68C22.84 12.41 22.84 13.62 21.55 14.36L17.02 16.94L16.92 17.24Z"
+              fill="currentColor"
+              fillOpacity="0.7"
+            ></path>
+            <path
+              d="M17.02 16.94L13.1 13L1.5 24.6C1.93 25.06 2.64 25.12 3.44 24.66L17.02 16.94Z"
+              fill="currentColor"
+              fillOpacity="0.55"
+            ></path>
+            <path
+              d="M17.02 9.1L3.44 1.38C2.64 0.92 1.93 0.98 1.5 1.44L13.1 13.04L17.02 9.1Z"
+              fill="currentColor"
+              fillOpacity="0.8"
+            ></path>
+          </svg>
+          <span className="flex flex-col items-start leading-none text-left">
+            <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
+              GET IT ON
+            </span>
+            <span className="font-headline text-title-md text-light-on-primary">Google Play</span>
           </span>
-          <span className="font-headline text-title-md text-light-on-primary">Google Play</span>
-        </span>
-      </a>
+        </a>
 
-      <a
-        href="https://explorer.monadicdna.com/"
-        aria-label="Open Monadic DNA Explorer in your browser"
-        className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-      >
-        <span className="material-symbols-outlined !text-title-md shrink-0" aria-hidden="true">
-          language
-        </span>
-        <span className="flex flex-col items-start leading-none text-left">
-          <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
-            OPEN IN BROWSER
+        <a
+          href="https://explorer.monadicdna.com/"
+          aria-label="Open Monadic DNA in your browser"
+          className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <span className="material-symbols-outlined !text-title-md shrink-0" aria-hidden="true">
+            language
           </span>
-          <span className="font-headline text-title-md text-light-on-primary">Web App</span>
-        </span>
-      </a>
-    </div>
+          <span className="flex flex-col items-start leading-none text-left">
+            <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
+              OPEN IN BROWSER
+            </span>
+            <span className="font-headline text-title-md text-light-on-primary">Web App</span>
+          </span>
+        </a>
+      </div>
+      <div
+        className={`flex flex-col items-center gap-2 text-sm text-light-on-surface-variant ${hero ? 'lg:items-start' : ''}`}
+      >
+        <a
+          href="https://explorer.monadicdna.com/dna-chat?sample=1"
+          className="font-title text-landing-accent underline underline-offset-4"
+        >
+          Try with sample DNA
+        </a>
+        <p>
+          Don’t have a DNA file yet?{' '}
+          <a href="#dna-testing" className="inline-block text-landing-accent hover:underline">
+            Explore private DNA testing →
+          </a>
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -131,13 +155,13 @@ export default function Home() {
                 href="#explorer"
                 className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
               >
-                Explorer
+                Tour
               </a>
               <a
                 href="#capabilities"
                 className="hidden md:inline font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
               >
-                Capabilities
+                Features
               </a>
               <a
                 href="#privacy"
@@ -165,9 +189,14 @@ export default function Home() {
                   </h1>
 
                   <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty">
-                    Explore what your DNA may reveal about your sleep, your sense of taste, and
-                    other everyday traits. Explorer matches your genetic variants to published
-                    research privately on your device.
+                    What does your DNA say about your sleep or the foods you love? Explore on your
+                    own device without giving us your name or uploading your DNA file.{' '}
+                    <a
+                      href="#private-ai"
+                      className="text-landing-accent underline underline-offset-4"
+                    >
+                      How private AI protects your questions
+                    </a>
                   </p>
 
                   <PlatformLinks hero />
@@ -194,20 +223,21 @@ export default function Home() {
             <div className="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-sm max-w-2xl mx-auto text-center items-center">
                 <span className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                  MONADIC DNA EXPLORER
+                  APP TOUR
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-[32px] lg:leading-[38px] text-light-on-surface text-balance">
-                  From Raw DNA File to Clear Answers in Minutes
+                  What makes you, you?
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  Start with five guided discoveries, explore illustrated chapters of your DNA
-                  story, and ask plain-English questions, all stored privately on your device.
+                  Open your DNA file and we’ll walk you through five traits. See which ones sound
+                  just like you and which ones take you by surprise.
                 </p>
               </div>
 
               <ScreenshotCarousel />
             </div>
           </section>
+          <StoryPreview />
 
           <section
             id="capabilities"
@@ -219,7 +249,7 @@ export default function Home() {
                   WHAT YOU CAN DO
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                  Real Answers About Your Health, With Zero Compromise
+                  Get to know yourself a little better
                 </h2>
               </div>
 
@@ -228,10 +258,10 @@ export default function Home() {
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex flex-col gap-gutter-xs">
                       <p className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                        FIRST &amp; DAILY DISCOVERIES
+                        FAVORITES
                       </p>
                       <h3 className="font-headline text-title-lg text-light-on-surface">
-                        Guided Traits &amp; Weekly Digest
+                        Keep the discoveries you love
                       </h3>
                     </div>
                     <span
@@ -242,8 +272,8 @@ export default function Home() {
                     </span>
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Start with five hand-picked discoveries, wake up to a new daily trait spotlight,
-                    save favorites with private notes, and get fresh picks every Sunday.
+                    Find a trait that reminds you of someone in your family? Save it to your
+                    favorites for the next time you’re together.
                   </p>
                 </article>
 
@@ -251,10 +281,10 @@ export default function Home() {
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex flex-col gap-gutter-xs">
                       <p className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                        PRIVATE AI ASSISTANT
+                        PRIVATE AI
                       </p>
                       <h3 className="font-headline text-title-lg text-light-on-surface">
-                        Ask Questions in Plain English
+                        Ask the question on your mind
                       </h3>
                     </div>
                     <span
@@ -265,9 +295,8 @@ export default function Home() {
                     </span>
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Chat with an AI assistant that helps explain what your genetic traits mean in
-                    everyday terms, with explicit consent controls you can review or withdraw
-                    anytime.
+                    “Why is my sister so much taller than I am?” Ask private AI about your results
+                    without having to send us your DNA file.
                   </p>
                 </article>
 
@@ -275,10 +304,10 @@ export default function Home() {
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex flex-col gap-gutter-xs">
                       <p className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                        ON-DEVICE ANALYSIS
+                        SAVED RESULTS
                       </p>
                       <h3 className="font-headline text-title-lg text-light-on-surface">
-                        Your DNA Never Leaves Your Control
+                        Pick up where you left off
                       </h3>
                     </div>
                     <span
@@ -289,9 +318,8 @@ export default function Home() {
                     </span>
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Bring the raw DNA file you already have. It is read directly on your own phone
-                    or computer, locked with encryption only you can open, and synced safely across
-                    your devices.
+                    Only have five minutes? Save your results on your device and come back whenever
+                    you like. They’re encrypted for your privacy.
                   </p>
                 </article>
 
@@ -299,10 +327,10 @@ export default function Home() {
                   <header className="flex items-start justify-between gap-gutter-md">
                     <div className="flex flex-col gap-gutter-xs">
                       <p className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                        MY DNA STORY &amp; REPORTS
+                        REPORTS
                       </p>
                       <h3 className="font-headline text-title-lg text-light-on-surface">
-                        Illustrated Chapters &amp; Real Science
+                        See what the science says
                       </h3>
                     </div>
                     <span
@@ -313,9 +341,8 @@ export default function Home() {
                     </span>
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Read your results as illustrated chapters like My mornings and How I move,
-                    backed by over a million peer-reviewed genomics studies with real evidence
-                    strength.
+                    Start with a report on your traits. If a finding catches your eye, you can see
+                    how many people took part in the study and read the original paper.
                   </p>
                 </article>
               </div>
@@ -329,15 +356,14 @@ export default function Home() {
             <div className="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-sm max-w-2xl">
                 <span className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                  OUR PROMISE
+                  PRIVACY
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                  Built for Privacy, Anonymity, Security &amp; Accuracy
+                  Your DNA belongs to you.
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-                  Your DNA can’t be changed like a password. That’s why our technology works
-                  blindfolded, giving you accurate answers without anyone ever seeing your raw
-                  genetic code.
+                  Your phone or computer compares your DNA with published research. You can see your
+                  matches without sending us a copy of your DNA file.
                 </p>
               </div>
 
@@ -347,38 +373,47 @@ export default function Home() {
                     <span className="material-symbols-outlined !text-title-lg" aria-hidden="true">
                       shield_lock
                     </span>
-                    <h3 className="font-headline text-title-lg">Privacy &amp; Anonymity</h3>
+                    <h3 className="font-headline text-title-lg">Explore without signing up</h3>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    We never ask for your name to analyze your DNA, and your raw genetic file never
-                    touches our servers. Your identity and your DNA stay completely separate.
+                    You can see your matches without creating an account or telling us your name or
+                    email address.
+                  </p>
+                </div>
+
+                <div
+                  id="private-ai"
+                  className="scroll-mt-24 p-gutter-lg rounded-[12px] bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm"
+                >
+                  <div className="inline-flex items-center gap-gutter-sm text-light-on-surface">
+                    <span className="material-symbols-outlined !text-title-lg" aria-hidden="true">
+                      tune
+                    </span>
+                    <h3 className="font-headline text-title-lg">How private AI works</h3>
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    When you choose nilAI, your device sends your question and relevant results over
+                    an encrypted connection. A protected space on the server keeps the conversation
+                    hidden from the people who run it.
                   </p>
                 </div>
 
                 <div className="p-gutter-lg rounded-[12px] bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
                   <div className="inline-flex items-center gap-gutter-sm text-light-on-surface">
                     <span className="material-symbols-outlined !text-title-lg" aria-hidden="true">
-                      visibility_off
+                      code
                     </span>
-                    <h3 className="font-headline text-title-lg">Zero Snooping, Ever</h3>
+                    <h3 className="font-headline text-title-lg">See how it works</h3>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    We never sell your data, share it with advertisers or insurers, or look at it
-                    ourselves. Because everything is encrypted on your device, we couldn’t peek even
-                    if we tried.
-                  </p>
-                </div>
-
-                <div className="p-gutter-lg rounded-[12px] bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
-                  <div className="inline-flex items-center gap-gutter-sm text-light-on-surface">
-                    <span className="material-symbols-outlined !text-title-lg" aria-hidden="true">
-                      biotech
-                    </span>
-                    <h3 className="font-headline text-title-lg">Trusted Science</h3>
-                  </div>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Every result is backed by over a million peer-reviewed, publicly funded genomics
-                    studies, paired with private AI that explains the science clearly.
+                    We publish the app’s{' '}
+                    <a
+                      className="text-landing-accent underline underline-offset-4"
+                      href="https://github.com/Monadic-DNA/Explorer"
+                    >
+                      source code on GitHub
+                    </a>{' '}
+                    so anyone can check how we handle DNA files and AI requests.
                   </p>
                 </div>
               </div>
@@ -392,10 +427,10 @@ export default function Home() {
             <div className="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-landing-mono text-label-sm text-light-on-surface-variant">
-                  COMMON QUESTIONS
+                  FAQ
                 </span>
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-                  Clear Answers, No Fine Print
+                  Before you get started
                 </h2>
               </div>
 
@@ -414,15 +449,41 @@ export default function Home() {
                     </span>
                   </summary>
                   <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Explorer supports raw DNA files from 23andMe, AncestryDNA, MyHeritage,
-                    FamilyTreeDNA, Living DNA, Monadic DNA, and other compatible providers. If you
-                    already have a supported file, you can use it without buying another kit.
+                    If you’ve already taken a DNA test, you may have everything you need. You can
+                    use a raw DNA file from 23andMe, AncestryDNA, MyHeritage, FamilyTreeDNA, Living
+                    DNA, Monadic DNA or another compatible provider.
                   </p>
                 </details>
 
                 <details className="group rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
                   <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
-                    <span>How do I know my DNA is actually private and anonymous?</span>
+                    <span>Can I get a DNA test through Monadic DNA?</span>
+                    <span
+                      className="material-symbols-outlined !text-title-lg text-light-on-surface-variant shrink-0"
+                      aria-hidden="true"
+                    >
+                      expand_more
+                    </span>
+                  </summary>
+                  <p
+                    id="dna-testing"
+                    className="scroll-mt-40 mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty"
+                  >
+                    You can{' '}
+                    <a
+                      href={testingForm}
+                      className="text-landing-accent underline underline-offset-4"
+                    >
+                      preregister for private DNA testing
+                    </a>
+                    . Once a group is ready, the lab uses a kit ID in place of your name to process
+                    your sample. In the meantime, you can try the app with sample DNA.
+                  </p>
+                </details>
+
+                <details className="group rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+                  <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                    <span>What information leaves my device?</span>
                     <span
                       className="material-symbols-outlined !text-title-lg text-light-on-surface-variant shrink-0"
                       aria-hidden="true"
@@ -431,16 +492,18 @@ export default function Home() {
                     </span>
                   </summary>
                   <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Your raw genetic file stays on your device and is never stored in plain sight on
-                    our servers. When you use our private AI chat, only the specific trait summary
-                    you’re asking about is processed in an isolated, encrypted space, never tied to
-                    your name or email.
+                    Your DNA file stays on your device while the app looks for matches. If you use
+                    AI, your chosen provider can receive your questions, chat history, relevant
+                    results, profile details and attachments. Other providers may handle this
+                    information differently from nilAI. Research searches can also send queries to
+                    Monadic DNA’s servers. On Android, you can choose to back up an encrypted copy
+                    of your data to Google Drive.
                   </p>
                 </details>
 
                 <details className="group rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
                   <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
-                    <span>Are the results scientifically accurate?</span>
+                    <span>Can I get reminders about new traits?</span>
                     <span
                       className="material-symbols-outlined !text-title-lg text-light-on-surface-variant shrink-0"
                       aria-hidden="true"
@@ -449,9 +512,33 @@ export default function Home() {
                     </span>
                   </summary>
                   <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Yes. Instead of generic guesswork, Monadic DNA matches your variants against
-                    over a million peer-reviewed studies from the public GWAS Catalog, showing you
-                    the actual evidence strength behind each trait.
+                    Yes. In the Android app, you can turn on a daily notification about one trait, a
+                    weekly digest of your highlights, or both.
+                  </p>
+                </details>
+
+                <details className="group rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+                  <summary className="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                    <span>What can a research match tell me?</span>
+                    <span
+                      className="material-symbols-outlined !text-title-lg text-light-on-surface-variant shrink-0"
+                      aria-hidden="true"
+                    >
+                      expand_more
+                    </span>
+                  </summary>
+                  <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Monadic DNA looks through more than a million links between genetic variants and
+                    traits in the{' '}
+                    <a
+                      className="text-landing-accent underline underline-offset-4"
+                      href="https://www.ebi.ac.uk/gwas/"
+                    >
+                      GWAS Catalog
+                    </a>
+                    . A match means you carry a variant that researchers linked to a trait in a
+                    group of people. You might carry a variant linked to freckles and have none
+                    yourself. These findings can’t diagnose a medical condition.
                   </p>
                 </details>
               </div>
@@ -473,11 +560,10 @@ export default function Home() {
           <section id="download" className="py-section-md md:py-section-lg bg-light-surface-bright">
             <div className="max-w-4xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                Start Exploring Your DNA Privately
+                What will you discover first?
               </h2>
               <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                Open Monadic DNA Explorer in your browser or install the Android app from Google
-                Play.
+                Bring your DNA file or take a look around with sample DNA.
               </p>
 
               <PlatformLinks />
@@ -511,8 +597,7 @@ export default function Home() {
                   </span>
                 </div>
                 <p className="font-body text-body-md text-dark-on-surface-variant max-w-sm">
-                  Personal genomics built with advanced encryption and blind computation on the web
-                  and Android.
+                  Explore your DNA privately on your phone or computer.
                 </p>
               </div>
 

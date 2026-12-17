@@ -6,56 +6,57 @@ const slides = [
     src: '/images/landing/latest-1-discovery.png',
     alt: 'Monadic DNA First Discovery screen showing Morningness explained in plain words',
     label: '01 · FIRST DISCOVERIES',
-    title: 'Guided First Discoveries',
+    title: 'Are you a morning person?',
     description:
-      'Start with five hand-picked traits like Morningness, explained clearly without medical jargon.',
+      'If you’re wide awake before the alarm goes off, your DNA might be part of the reason.',
   },
   {
     src: '/images/landing/latest-2-senses.png',
     alt: 'My senses chapter showing a research match for grapefruit liking',
     label: '02 · TASTE & SMELL',
-    title: 'Do You Like Grapefruit?',
+    title: 'How do you feel about grapefruit?',
     description:
-      'Explore what researchers have learned about the link between DNA and the flavors you enjoy.',
+      'Some people love that first bitter bite. Others reach for the sugar. See what researchers found when they asked people which foods they liked.',
   },
   {
     src: '/images/landing/latest-3-explore.png',
     alt: 'Monadic DNA Explore your traits screen showing Nutrition, Sleep, Mind, Appearance, Fitness, Skin, Mood, and Aging',
     label: '03 · EXPLORE TRAITS',
-    title: 'Browse Everyday Topics',
-    description: 'Explore nutrition, sleep, mood, skin, fitness, and aging at your own pace.',
+    title: 'Where would you like to start?',
+    description:
+      'Look into sleep, see what shapes your sense of taste or find out what researchers have learned about aging.',
   },
   {
     src: '/images/landing/latest-4-story.png',
     alt: 'Monadic DNA Story screen showing illustrated chapters like My mornings, How I move, and In the mirror',
     label: '04 · MY DNA STORY',
-    title: 'Illustrated DNA Chapters',
+    title: 'A book about you',
     description:
-      'Read your genetics as illustrated chapters like My mornings, How I move, and In the mirror.',
+      'Open “My mornings” or skip ahead to “In the mirror.” Each chapter brings together a few of your results.',
   },
   {
     src: '/images/landing/latest-5-explained.png',
     alt: 'Monadic DNA Freckling trait screen explaining genotype, effect size, and evidence strength',
     label: '05 · CLEAR EXPLANATIONS',
-    title: 'Honest, Plain Context',
+    title: 'Do freckles run in your family?',
     description:
-      'See your genotype, real evidence strength, and what the study numbers actually mean.',
+      'See which variant you carry and how strong the evidence is for a link to freckling.',
   },
   {
     src: '/images/landing/latest-6-share.png',
     alt: 'Monadic DNA Share discovery card screen with privacy toggles for personal details',
     label: '06 · SHARE CARDS',
-    title: 'Share Only What You Choose',
+    title: 'Send a discovery to someone',
     description:
-      'Create clean discovery cards with full control over what personal details are included.',
+      'Make a card for someone who shares your quirks. You choose which details go on it.',
   },
   {
     src: '/images/landing/latest-7-chat.png',
     alt: 'Monadic DNA Chat screen with explicit AI sharing consent and suggested questions',
     label: '07 · PRIVATE DNA CHAT',
-    title: 'Ask About Your Results',
+    title: 'What does my result mean?',
     description:
-      'Chat privately with AI using explicit, revocable consent and suggested questions.',
+      'Ask private AI to explain a study, then follow up on the part that still puzzles you.',
   },
 ];
 
@@ -138,7 +139,7 @@ export default function ScreenshotCarousel() {
     <section
       className="screenshots"
       aria-roledescription="carousel"
-      aria-label="Monadic DNA Explorer app screenshots"
+      aria-label="Monadic DNA app screenshots"
       onPointerEnter={(event) => setHovered(event.pointerType === 'mouse')}
       onPointerLeave={() => setHovered(false)}
       onFocus={(event) => {
