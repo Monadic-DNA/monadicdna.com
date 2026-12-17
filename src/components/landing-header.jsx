@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { blog } from '@/lib/app-links';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import StructuredData from '@/components/StructuredData';
 
@@ -16,7 +17,7 @@ export default function LandingHeader() {
         rel="stylesheet"
       />
       <header className="sticky top-0 z-40 bg-light-surface-bright border-b border-light-outline-variant">
-        <div className="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-2 md:gap-gutter-lg">
+        <div className="max-w-6xl mx-auto px-page-margin max-[380px]:px-3 h-16 flex items-center justify-between gap-2 md:gap-gutter-lg">
           <Link
             href="/"
             className="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-[4px]"
@@ -37,14 +38,14 @@ export default function LandingHeader() {
               ></path>
               <circle cx="12" cy="12" r="2.25" fill="currentColor"></circle>
             </svg>
-            <span className="font-headline text-title-lg text-light-on-surface max-[365px]:text-base whitespace-nowrap">
+            <span className="font-headline text-title-lg text-light-on-surface max-[380px]:text-base whitespace-nowrap">
               Monadic DNA
             </span>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-gutter-md md:gap-gutter-xl max-[365px]:gap-2"
+            className="flex items-center gap-gutter-md md:gap-gutter-xl max-[410px]:gap-2"
           >
             <Link
               href="/#explorer"
@@ -70,6 +71,14 @@ export default function LandingHeader() {
             >
               FAQ
             </Link>
+            <a
+              href={blog}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
+            >
+              Blog
+            </a>
           </nav>
         </div>
       </header>

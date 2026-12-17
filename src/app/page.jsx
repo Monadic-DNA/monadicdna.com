@@ -6,7 +6,7 @@ import ScreenshotCarousel from '@/components/screenshot-carousel';
 import DataScene from '@/components/data-scene';
 import StoryPreview from '@/components/story-preview';
 import './landing.css';
-import { testingForm, webApp, iosApp, androidApp, sampleDNA } from '@/lib/app-links';
+import { socialLinks, blog, testingForm, webApp, iosApp, androidApp, sampleDNA } from '@/lib/app-links';
 
 export async function generateMetadata() {
   const metadata = await siteMetadata();
@@ -573,7 +573,9 @@ export default function Home() {
                     RESOURCES
                   </span>
                   <a
-                    href="#explorer"
+                    href={blog}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-body text-body-md text-light-inverse-on-surface hover:underline"
                   >
                     Blog
@@ -614,24 +616,17 @@ export default function Home() {
                   >
                     GitHub
                   </a>
-                  <a
-                    href="#download"
-                    className="font-body text-body-md text-light-inverse-on-surface hover:underline"
-                  >
-                    X / Bluesky
-                  </a>
-                  <a
-                    href="#download"
-                    className="font-body text-body-md text-light-inverse-on-surface hover:underline"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="#download"
-                    className="font-body text-body-md text-light-inverse-on-surface hover:underline"
-                  >
-                    Discourse
-                  </a>
+                  {Object.entries(socialLinks).map(([label, href]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+                    >
+                      {label}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
