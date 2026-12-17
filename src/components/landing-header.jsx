@@ -59,13 +59,13 @@ export default function LandingHeader() {
               Features
             </Link>
             <Link
-              href="/#privacy"
+              href="/privacy"
               className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
             >
               Privacy
             </Link>
             <Link
-              href="#faq"
+              href="/faq"
               className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
             >
               FAQ

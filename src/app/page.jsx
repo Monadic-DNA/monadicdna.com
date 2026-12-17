@@ -3,6 +3,7 @@ import Image from 'next/image';
 import LandingHeader from '@/components/landing-header';
 import { siteMetadata } from '@/lib/site-metadata';
 import ScreenshotCarousel from '@/components/screenshot-carousel';
+import DataScene from '@/components/data-scene';
 import StoryPreview from '@/components/story-preview';
 import './landing.css';
 import { testingForm, webApp, iosApp, androidApp, sampleDNA } from '@/lib/app-links';
@@ -133,7 +134,7 @@ export default function Home() {
 
                   <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty">
                     What does your DNA really say about you? Find out on your own device without
-                    compromising your anonymity, privacy or security.{' '}
+                    giving us your name or uploading your DNA file.{' '}
                     <a
                       href="#private-ai"
                       className="text-landing-accent underline underline-offset-4"
@@ -306,7 +307,7 @@ export default function Home() {
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
                   Your own device compares your DNA with published research. You can see your
-                  matches without sending us a copy of your DNA file. We never see or sell your
+                  matches without sending us a copy of your DNA file. We don’t sell or rent genetic
                   data.
                 </p>
               </div>
@@ -336,8 +337,8 @@ export default function Home() {
                     <h3 className="font-headline text-title-lg">How private AI works</h3>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Your question and results are processed inside a nilAI trusted execution
-                    environment (TEE), hiding them from the AI operators.
+                    Our default AI provider, nilAI, processes questions and relevant results in a
+                    protected environment designed to keep them private from its operators.
                   </p>
                 </div>
 
@@ -360,6 +361,23 @@ export default function Home() {
                   </p>
                 </div>
               </div>
+              <a
+                href="/privacy#journey"
+                className="group flex flex-col items-center gap-4 rounded-2xl border border-light-outline-variant bg-[#fffaf1] px-6 py-5 text-center sm:flex-row sm:gap-8 sm:text-left"
+              >
+                <span className="w-36 shrink-0">
+                  <DataScene scene="match" />
+                </span>
+                <span className="flex flex-col gap-2">
+                  <span className="font-headline text-title-lg">Where does your DNA go?</span>
+                  <span className="text-body-md text-light-on-surface-variant">
+                    See what stays on your device and what happens when you ask AI a question.
+                  </span>
+                  <span className="font-title text-landing-accent underline-offset-4 group-hover:underline">
+                    Follow the illustrated guide →
+                  </span>
+                </span>
+              </a>
             </div>
           </section>
 
@@ -567,7 +585,13 @@ export default function Home() {
                     FAQ
                   </a>
                   <a
-                    href="#privacy"
+                    href="/privacy#policy"
+                    className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+                  >
+                    Privacy policy
+                  </a>
+                  <a
+                    href="/press"
                     className="font-body text-body-md text-light-inverse-on-surface hover:underline"
                   >
                     Press

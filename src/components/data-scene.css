@@ -1,0 +1,24 @@
+.data-scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .data-scene .data-flow {
+    animation: trace-flow 1.5s linear 3;
+  }
+  :is(article, a):hover .data-flow,
+  article:has(details[open]) .data-flow {
+    animation-name: replay-flow;
+  }
+}
+@keyframes trace-flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+@keyframes replay-flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}

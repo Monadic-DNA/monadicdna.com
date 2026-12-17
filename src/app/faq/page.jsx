@@ -238,6 +238,10 @@ const sections = [
               from Apple Health on iOS or Health Connect on Android. Optional encrypted sync uses
               iCloud or Google Drive.
             </p>
+            <p>
+              The web app also uses analytics and advertising tools.{' '}
+              <a href="/privacy">See what they collect and read our privacy policy.</a>
+            </p>
           </>
         ),
       },

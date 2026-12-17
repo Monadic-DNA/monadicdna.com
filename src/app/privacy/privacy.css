@@ -1,0 +1,518 @@
+.privacy-page {
+  color: #211b29;
+  background: #fff;
+  --ink: #28193d;
+  --plum: #62366c;
+  --rule: #dfd8d3;
+  --paper: #fffaf1;
+}
+.privacy-width {
+  width: min(1104px, 100% - 48px);
+  margin-inline: auto;
+}
+.privacy-page :is(h1, h2, h3, h4, summary, .privacy-button) {
+  font-family: Outfit, sans-serif;
+  font-weight: 600;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.privacy-page h1 {
+  font-size: clamp(40px, 5.3vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 14px 0 20px;
+  line-height: 1.06;
+}
+.privacy-page h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -0.026em;
+}
+.privacy-page :is(main, footer) p {
+  color: #504957;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.privacy-page :is(main, footer) a {
+  color: var(--plum);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.privacy-page :is(main, footer) a:hover {
+  color: #1e102c;
+}
+.privacy-page :is(main, footer) :focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 4px;
+}
+.privacy-page main .privacy-kicker {
+  font:
+    500 12px/1.5 'Geist Mono',
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--plum);
+  text-transform: uppercase;
+}
+.privacy-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.privacy-lead {
+  font-size: 18px;
+  max-width: 50ch;
+}
+.privacy-page main .privacy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 15px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+}
+.privacy-page main .privacy-button:hover {
+  background: var(--plum);
+  color: white;
+}
+.privacy-art {
+  position: relative;
+  width: min(100%, 430px);
+  margin: auto;
+  aspect-ratio: 1.42;
+}
+.privacy-art > img {
+  width: 100%;
+}
+.privacy-pocket {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  top: 50%;
+  height: 45%;
+  border-radius: 0 0 30px 30px;
+  border: 2px solid var(--ink);
+  background: #e6def8;
+  box-shadow: 0 7px var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 9%;
+  justify-content: center;
+  padding-left: 8%;
+}
+.privacy-pocket:before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  right: -2px;
+  background: #fffaf1;
+  border: 2px solid var(--ink);
+  height: 14%;
+  border-radius: 9px;
+}
+.privacy-pocket span {
+  width: 44%;
+  height: 4px;
+  background: #9f8ec9;
+  border-radius: 5px;
+}
+.privacy-pocket span:first-child {
+  width: 28%;
+  background: var(--ink);
+}
+.privacy-pocket span:last-of-type {
+  width: 34%;
+}
+.privacy-pocket img {
+  position: absolute;
+  width: 36%;
+  right: 5%;
+  top: 2%;
+  transform: rotate(8deg);
+}
+.privacy-art > svg {
+  position: absolute;
+  stroke-width: 1.6;
+  color: var(--ink);
+}
+.privacy-art > svg:first-of-type {
+  left: 4%;
+  bottom: 6%;
+  fill: #f8c97d;
+  width: 7%;
+}
+.privacy-art > svg:last-of-type {
+  right: 0;
+  top: 32%;
+  fill: #f9c675;
+  transform: rotate(-17deg);
+  width: 10%;
+}
+.privacy-steps {
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+}
+.privacy-contact h2 {
+  font-size: 25px;
+  margin: 16px 0 10px;
+}
+.policy-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  margin-top: auto;
+}
+.privacy-questions {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 8%;
+  padding-block: 80px;
+}
+.privacy-questions h2 {
+  margin: 14px 0;
+}
+.privacy-questions details {
+  border-bottom: 1px solid var(--rule);
+}
+.privacy-page summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 19px;
+  list-style: none;
+  padding-block: 20px;
+}
+.privacy-page summary::-webkit-details-marker {
+  display: none;
+}
+.privacy-page summary:after {
+  content: '+';
+  font-size: 24px;
+  color: var(--plum);
+}
+.privacy-page details[open] summary:after {
+  content: '−';
+}
+.privacy-questions details p {
+  margin-bottom: 16px;
+}
+.privacy-questions details div {
+  scroll-margin-top: 11rem;
+}
+.privacy-document {
+  background: #faf8f6;
+  border-block: 1px solid var(--rule);
+  scroll-margin-top: 64px;
+}
+.policy-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(34px, 6vw, 96px);
+  padding-block: 72px;
+}
+.policy-grid aside {
+  align-self: start;
+  position: sticky;
+  top: 90px;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+}
+.policy-index {
+  margin-top: 20px;
+}
+.privacy-page .policy-grid nav a {
+  display: block;
+  font-size: 14px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+.privacy-page .policy-grid nav a:hover {
+  text-decoration: underline;
+}
+.policy-mobile {
+  display: none;
+}
+.policy-warning {
+  padding: 14px;
+  background: #ffebc9;
+  font-size: 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.policy-text {
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+  color: #504957;
+  max-width: 75ch;
+}
+.policy-text :is(h2, h3, h4) {
+  color: var(--ink);
+  margin-bottom: 18px;
+  scroll-margin-top: 96px;
+}
+.policy-text h3 {
+  font-size: 26px;
+  margin-top: 36px;
+}
+.policy-text h4 {
+  font-size: 20px;
+  margin-top: 28px;
+}
+.policy-text :is(p, ul, ol) {
+  margin-bottom: 16px;
+}
+.policy-text ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+.policy-text ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.policy-text li + li {
+  margin-top: 10px;
+}
+.policy-text hr {
+  border-color: var(--rule);
+  margin-top: 32px;
+}
+.policy-text h2 + p {
+  white-space: pre-line;
+}
+.privacy-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 48px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.privacy-contact h2 {
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  .privacy-hero,
+  .privacy-questions,
+  .policy-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 42px;
+  }
+  .privacy-hero {
+    text-align: center;
+  }
+  .privacy-lead {
+    font-size: 16px;
+    margin: auto;
+  }
+  .privacy-art {
+    max-width: 290px;
+  }
+  .policy-grid aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .policy-index {
+    display: none;
+  }
+  .policy-mobile {
+    display: block;
+    border-bottom: 1px solid var(--rule);
+  }
+  .policy-mobile nav {
+    padding-bottom: 16px;
+  }
+}
+@media print {
+  .privacy-page :is(header, footer, aside, .privacy-hero, .privacy-steps, .privacy-questions) {
+    display: none;
+  }
+  .policy-grid {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .policy-text {
+    max-width: none;
+  }
+  .policy-text :is(h2, h3, h4) {
+    break-after: avoid;
+  }
+}
+
+#journey {
+  scroll-margin-top: 64px;
+  padding-block: clamp(44px, 5vw, 76px);
+}
+.journey-intro {
+  text-align: center;
+  max-width: 60ch;
+  margin: auto;
+}
+.journey-intro h2 {
+  margin: 10px 0 14px;
+}
+.journey-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 36px 0 44px;
+}
+.journey-list li {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.journey-list article {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+}
+.journey-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  margin-block: 15px 18px;
+  color: white;
+  font:
+    bold 16px/1 Outfit,
+    sans-serif;
+  height: 34px;
+}
+.journey-number:before {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  z-index: -1;
+}
+.journey-list li:not(:last-child) .journey-number:after {
+  content: '';
+  position: absolute;
+  left: calc(50% + 24px);
+  width: calc(100% - 20px);
+  border-top: 2px dashed #ccbcd0;
+  z-index: -1;
+}
+.privacy-steps h3 {
+  font:
+    600 22px/1.2 Outfit,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.journey-list h3,
+.journey-list article > p {
+  text-align: center;
+}
+.privacy-page .journey-list summary {
+  justify-content: center;
+  font-size: 16px;
+  gap: 6px;
+  padding: 14px 0;
+  color: var(--plum);
+}
+.privacy-page .journey-list summary:after {
+  font-size: 20px;
+}
+.journey-list details p {
+  padding: 15px;
+  font-size: 15px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.journey-records {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 22px;
+  background: #eee8fb;
+  overflow: hidden;
+}
+.journey-records section {
+  padding: clamp(22px, 3vw, 36px);
+}
+.journey-records section + section {
+  background: #e2f1e9;
+}
+.journey-records h3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 20px;
+}
+.journey-records svg {
+  flex-shrink: 0;
+}
+@media (max-width: 950px) {
+  .journey-list {
+    max-width: 540px;
+    margin: 32px auto;
+    display: block;
+  }
+  .journey-list li {
+    display: block;
+    position: relative;
+    padding-left: 48px;
+  }
+  .journey-list li + li {
+    padding-top: 20px;
+  }
+  .journey-list article {
+    display: block;
+    position: relative;
+  }
+  .journey-list .data-scene {
+    max-width: 220px;
+    margin-bottom: 12px;
+  }
+  .journey-number {
+    position: absolute;
+    top: 50px;
+    left: -48px;
+    width: 32px;
+    margin: 0;
+  }
+  .journey-list li:not(:last-child) .journey-number:after {
+    display: none;
+  }
+  .journey-list li:not(:last-child):before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 96px;
+    bottom: -62px;
+    border-left: 2px dashed #ccbcd0;
+  }
+  .journey-list li:first-child:before {
+    top: 76px;
+  }
+  .journey-list h3,
+  .journey-list article > p {
+    text-align: left;
+  }
+  .privacy-page .journey-list summary {
+    justify-content: start;
+  }
+  .journey-records {
+    max-width: 540px;
+    margin: auto;
+    grid-template-columns: 1fr;
+  }
+}
