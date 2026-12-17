@@ -1,6 +1,5 @@
-export const metadata = {
-  title: 'Press Room',
-}
+import { metadataFor } from '@/lib/site-metadata';
+export const metadata = metadataFor('/press');
 
 export default function PressPage() {
   return (
@@ -97,7 +96,7 @@ export default function PressPage() {
                           <p className="text-gray-600 text-sm">Scaling Ethereum 2024</p>
                         </div>
                       </div>
-                      <p className="text-gray-700 text-sm">Recognized as a top project at ETHGlobal's Scaling Ethereum hackathon for our innovative approach to privacy-preserving genomics.</p>
+                      <p className="text-gray-700 text-sm">Recognized as a top project at ETHGlobal&apos;s Scaling Ethereum hackathon for our innovative approach to privacy-preserving genomics.</p>
                     </div>
                     
                     <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
@@ -136,7 +135,7 @@ export default function PressPage() {
                           <p className="text-gray-600 text-sm">Scaling Ethereum 2024</p>
                         </div>
                       </div>
-                      <p className="text-gray-700 text-sm">Awarded for our innovative use of RISC Zero's zkVM technology to enable verifiable computation on sensitive genomic data.</p>
+                      <p className="text-gray-700 text-sm">Awarded for our innovative use of RISC Zero&apos;s zkVM technology to enable verifiable computation on sensitive genomic data.</p>
                     </div>
                   </div>
                 </div>
@@ -256,7 +255,7 @@ export default function PressPage() {
                   </a>
                 </h3>
                 <time className="block mb-2 text-sm font-normal leading-none text-gray-500">April 30, 2024</time>
-                <p className="mb-4 text-base font-normal text-gray-600">Monadic DNA was recognized for our innovative use of RISC Zero's zkVM technology to enable verifiable computation on sensitive genomic data, winning the Best zkVM Application award at ETHGlobal Scaling Ethereum 2024.</p>
+                <p className="mb-4 text-base font-normal text-gray-600">Monadic DNA was recognized for our innovative use of RISC Zero&apos;s zkVM technology to enable verifiable computation on sensitive genomic data, winning the Best zkVM Application award at ETHGlobal Scaling Ethereum 2024.</p>
                 <a href="https://risczero.com/blog/scalingeth-virtual-hackathon-winners" target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 hover:text-[#D782BA] focus:z-10 focus:ring-4 focus:outline-none focus:ring-gray-100 focus:text-[#D782BA]">
                   <svg className="w-3.5 h-3.5 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M14.707 7.793a1 1 0 0 0-1.414 0L11 10.086V1.5a1 1 0 0 0-2 0v8.586L6.707 7.793a1 1 0 1 0-1.414 1.414l4 4a1 1 0 0 0 1.416 0l4-4a1 1 0 0 0-.002-1.414Z"/>

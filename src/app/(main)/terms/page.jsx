@@ -1,9 +1,8 @@
+import { metadataFor } from '@/lib/site-metadata';
 import ContactUsCard from '@/components/ContactUsCard';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Terms of Service',
-};
+export const metadata = metadataFor('/terms');
 
 export default function TermsOfService() {
   return (
@@ -25,7 +24,7 @@ export default function TermsOfService() {
                 <h2 className="text-lg leading-6 text-primary">
                   Welcome to <span className="font-semibold"> Monadic DNA, </span> a platform
                   offering secure, user-controlled personal genomics services. These Terms of
-                  Service ("Terms") govern your use of our applications, protocols, and associated
+                  Service (&quot;Terms&quot;) govern your use of our applications, protocols, and associated
                   services, including Monadic Vault, Monadic Pools, and the IKAI Protocol.
                 </h2>
               </div>
@@ -246,7 +245,7 @@ const tos = [
       <>
         <h3>
           {' '}
-          The Monadic DNA services are provided "as is" and "as available" without warranties of any
+          The Monadic DNA services are provided &quot;as is&quot; and &quot;as available&quot; without warranties of any
           kind. We disclaim all warranties, express or implied, including but not limited to:{' '}
         </h3>
         <ul className="list-disc pl-5 space-y-2 my-4">
@@ -289,7 +288,7 @@ const tos = [
       <>
         <h3>
           You agree to indemnify, defend and hold harmless Monadic DNA and its affiliates, officers,
-          agents, partners, and employees from any claim or demand, including reasonable attorneys'
+          agents, partners, and employees from any claim or demand, including reasonable attorneys&apos;
           fees, arising out of:
         </h3>
         <ul className="list-disc pl-5 space-y-2 my-4">

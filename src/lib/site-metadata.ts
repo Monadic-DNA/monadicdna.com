@@ -1,20 +1,18 @@
-import { getFullUrl } from "@/lib/utils";
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+import { origin, pages, shareSlug, type PagePath } from './pages';
 
-export async function siteMetadata(): Promise<Metadata> {
-  const title = 'Monadic DNA | Personal DNA insights with privacy, autonomy, and boundless curiosity';
-  const description = 'Next generation, award-winning, genomics app built with advanced encryption and blind computation technology. Learn from your DNA while your data remains private, protected, and entirely in your hands.';
-  const url = getFullUrl('');
-  const image = getFullUrl('/images/social/og-image-app.png');
+export function metadataFor(path: PagePath): Metadata {
+  const { title: heading, description, archived } = pages[path];
+  const title = path === '/' ? heading : heading + ' | Monadic DNA';
+  const url = origin + path;
+  const imageOrigin =
+    process.env.NODE_ENV === 'development' ? `http://localhost:${process.env.PORT || 3000}` : origin;
+  const image = imageOrigin + '/social/' + shareSlug(path);
 
   return {
-    metadataBase: new URL(url),
-    title: {
-      default: title,
-      template: '%s | Monadic DNA',
-    },
+    metadataBase: new URL(origin),
+    title,
     description,
-    keywords: ['DNA testing', 'genomics', 'privacy', 'genetic testing', 'DNA analysis', 'personalized health', 'encrypted DNA', 'blind computation', '23andMe alternative'],
     authors: [{ name: 'Recherché Inc', url: 'https://recherche.tech/' }],
     creator: 'Recherché Inc',
     publisher: 'Recherché Inc',
@@ -28,9 +26,10 @@ export async function siteMetadata(): Promise<Metadata> {
       images: [
         {
           url: image,
+          type: 'image/png',
           width: 1200,
           height: 630,
-          alt: 'Monadic DNA - Personal DNA insights with privacy',
+          alt: title,
         },
       ],
     },
@@ -63,7 +62,7 @@ export async function siteMetadata(): Promise<Metadata> {
           media: '(prefers-color-scheme: dark)',
           sizes: '96x96',
           type: 'image/png',
-        }
+        },
       ],
     },
     verification: {
@@ -73,10 +72,10 @@ export async function siteMetadata(): Promise<Metadata> {
       canonical: url,
     },
     robots: {
-      index: true,
+      index: !archived,
       follow: true,
       googleBot: {
-        index: true,
+        index: !archived,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

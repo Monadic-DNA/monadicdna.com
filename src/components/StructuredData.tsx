@@ -1,69 +1,66 @@
-'use client';
-import { socialLinks } from '@/lib/app-links';
+import { androidApp, socialLinks, webApp } from '@/lib/app-links';
+import { origin, pages } from '@/lib/pages';
+
+const publisher = origin + '/#publisher';
+
+function JsonLd({ data }: { data: object }) {
+  const json = JSON.stringify({ '@context': 'https://schema.org', ...data });
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: json.replace(/</g, '\\u003c') }}
+    />
+  );
+}
 
 export default function StructuredData() {
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Recherché Inc',
-    legalName: 'Recherché Inc',
-    url: 'https://recherche.tech/',
-    logo: 'https://monadicdna.com/images/logo.png',
-    description: 'Privacy-first genomics and DNA analysis platform',
-    foundingDate: '2023',
-    sameAs: [socialLinks.X, socialLinks.Bluesky],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      email: 'hello@monadicdna.com',
-      contactType: 'Customer Support',
-    },
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Monadic DNA',
-    url: 'https://monadicdna.com',
-    description: 'Next generation, award-winning, genomics app built with advanced encryption and blind computation technology. Learn from your DNA while your data remains private, protected, and entirely in your hands.',
-    publisher: {
-      '@type': 'Organization',
-      name: 'Recherché Inc',
-    },
-  };
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Monadic DNA',
-    applicationCategory: 'HealthApplication',
-    operatingSystem: 'iOS, Android',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    description: 'Award-winning genomics app built with advanced encryption and blind computation technology for secure DNA analysis.',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      ratingCount: '1',
-    },
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-    </>
+    <JsonLd
+      data={{
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': publisher,
+            name: 'Monadic DNA',
+            legalName: 'Recherché Inc',
+            url: origin,
+            logo: origin + '/images/MonadicDNA-icon-sparkle-light.svg',
+            sameAs: [socialLinks.X, socialLinks.Bluesky, 'https://github.com/Monadic-DNA'],
+          },
+          {
+            '@type': 'WebSite',
+            '@id': origin + '/#website',
+            name: 'Monadic DNA',
+            url: origin,
+            publisher: { '@id': publisher },
+            inLanguage: 'en',
+          },
+        ],
+      }}
+    />
+  );
+}
+
+export function SoftwareData() {
+  return (
+    <JsonLd
+      data={{
+        '@type': 'SoftwareApplication',
+        '@id': origin + '/#app',
+        name: 'Monadic DNA',
+        description: pages['/'].description,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: ['Android', 'Web'],
+        url: webApp,
+        installUrl: androidApp,
+        publisher: { '@id': publisher },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          description: 'Free access with optional Premium features.',
+        },
+      }}
+    />
   );
 }
