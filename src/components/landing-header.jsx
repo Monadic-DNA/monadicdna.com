@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { blog } from '@/lib/app-links';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import StructuredData from '@/components/StructuredData';
 
 export default function LandingHeader() {
   return (
     <>
       <GoogleAnalytics />
-      <StructuredData />
       <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
         rel="stylesheet"

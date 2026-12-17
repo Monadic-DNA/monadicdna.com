@@ -1,22 +1,17 @@
-import Footer from "@/components/footer";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
-import StructuredData from "@/components/StructuredData";
-import NavPill from "@/components/nav-pill";
-import NavbarDesktop from "@/components/navbar-desktop";
-import NavbarMobile from "@/components/navbar-mobile";
-import { Inter, Unbounded } from "next/font/google";
+import Footer from '@/components/footer';
+import LandingHeader from '@/components/landing-header';
+import '../landing.css';
+import { Inter, Unbounded } from 'next/font/google';
 
 const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin"],
+  variable: '--font-unbounded',
+  subsets: ['latin'],
 });
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+  variable: '--font-inter',
+  subsets: ['latin'],
 });
-
-export { siteMetadata as generateMetadata } from "@/lib/site-metadata";
 
 export default function MainLayout({
   children,
@@ -24,12 +19,8 @@ export default function MainLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className={`${unbounded.variable} ${inter.variable} antialiased`}>
-      <GoogleAnalytics />
-      <StructuredData />
-      <NavbarMobile />
-      <NavbarDesktop />
-      <NavPill />
+    <div className={`${unbounded.variable} ${inter.variable} landing antialiased`}>
+      <LandingHeader />
       {children}
       <Footer />
     </div>

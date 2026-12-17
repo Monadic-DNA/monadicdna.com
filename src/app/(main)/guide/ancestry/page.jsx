@@ -1,18 +1,15 @@
-import { getFullUrl } from '@/lib/utils';
+import Image from 'next/image';
+import step2 from '../../../../../public/images/guide/ancestry/step-2.png';
+import step3 from '../../../../../public/images/guide/ancestry/step-3.png';
+import step4 from '../../../../../public/images/guide/ancestry/step-4.png';
+import step5 from '../../../../../public/images/guide/ancestry/step-5.png';
+import step6 from '../../../../../public/images/guide/ancestry/step-6.png';
+import step7 from '../../../../../public/images/guide/ancestry/step-7.png';
+import step8 from '../../../../../public/images/guide/ancestry/step-8.png';
+import step9 from '../../../../../public/images/guide/ancestry/step-9.png';
+import { metadataFor } from '@/lib/site-metadata';
 
-export const metadata = {
-  title: 'Download AncestryDNA Data',
-  description: 'Instructions for downloading your raw DNA data from AncestryDNA',
-  openGraph: {
-    images: [
-      {
-        url: getFullUrl('/images/social/og-image-logo.png'),
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
+export const metadata = metadataFor('/guide/ancestry');
 
 export default function DownloadAncestryPage() {
   const steps = [
@@ -21,34 +18,42 @@ export default function DownloadAncestryPage() {
       text: 'First, go to the AncestryDNA website on your computer and log in to your account.',
     },
     {
+      image: step2,
       title: 'Navigate to DNA Results',
       text: 'At the top, click on the "DNA" menu option and select "Your Results Summary" from the dropdown. This will take you to the Results Summary page.',
     },
     {
+      image: step3,
       title: 'Access DNA Settings',
       text: 'On the Results Summary page, find and click on the "DNA Settings" option on the side.',
     },
     {
+      image: step4,
       title: 'Navigate to the DNA settings page',
       text: 'Scroll down to the bottom of the DNA settings page and click on "Download DNA Data".',
     },
     {
+      image: step5,
       title: 'Confirm Download Request',
       text: 'Check the box to confirm, and then click "continue".',
     },
     {
+      image: step6,
       title: 'Verify Your Account',
       text: 'You’ll be asked to verify your account by entering a code sent to your email or re-entering your password.',
     },
     {
+      image: step7,
       title: 'Check Your Email',
       text: 'After verification, AncestryDNA will send an email to the address associated with your account.',
     },
     {
+      image: step8,
       title: 'Click the Download Link',
       text: 'In the email, find and click the link that says "Download DNA Data"',
     },
     {
+      image: step9,
       title: 'Download the Data File',
       text: 'Clicking the link will redirect you back to Ancestry’s page, where you’ll find a button that says "Download DNA Data". Click this button to download the file to your computer.',
     },
@@ -57,7 +62,7 @@ export default function DownloadAncestryPage() {
 
   return (
     <div className="min-h-screen bg-white font-['Space_Grotesk',sans-serif] tracking-wide">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 pb-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16 pb-12 relative z-10">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-darkMain tracking-tight mb-4">
@@ -80,10 +85,11 @@ export default function DownloadAncestryPage() {
                 </h3>
                 <p className="mb-4">{step.text}</p>
 
-                {index !== 0 && (
+                {step.image && (
                   <div className="flex flex-col items-center">
-                    <img
-                      src={`/images/guide/ancestry/step-${index + 1}.png`}
+                    <Image
+                      src={step.image}
+                      sizes="(max-width: 800px) 100vw, 800px"
                       alt={`Step ${index + 1} - ${step.title}`}
                       className="w-full max-w-[800px] rounded-t-lg border border-b-0 border-[#af4a8c]/10"
                     />
@@ -96,10 +102,8 @@ export default function DownloadAncestryPage() {
             ))}
 
             <p className="text-[#4B5563] leading-relaxed mt-8 tracking-wide">
-              That’s it! You now have a copy of your raw DNA data. The downloaded file will be in a
-              plain text format containing letters and numbers that represent your genetic code. Be
-              sure to keep this file secure. You are now ready to use it with{' '}
-              <span className="font-semibold text-darkMain">MonadicDNA</span>!
+              If you received a ZIP archive, extract the text file and keep both copies secure.{' '}
+              <a href="/ancestrydna" className="underline">Explore traits with your AncestryDNA file</a>.
             </p>
           </div>
         </div>

@@ -1,13 +1,10 @@
+import { metadataFor } from '@/lib/site-metadata';
 import LandingHeader from '@/components/landing-header';
 import { testingForm, webApp, sampleDNA } from '@/lib/app-links';
 import Question from './question';
 import '../landing.css';
 
-export const metadata = {
-  title: 'Frequently asked questions | Monadic DNA',
-  description:
-    'Find out how to open your DNA file, explore traits, use private AI and keep your results safe on iOS, Android and the web.',
-};
+export const metadata = metadataFor('/faq');
 
 const sections = [
   {
@@ -36,7 +33,8 @@ const sections = [
             </p>
             <p>
               Look for the raw data file in your testing account. A PDF of your results or an
-              ancestry chart won’t work. If you received a ZIP archive, unzip it first.
+              ancestry chart won’t work. If you received a ZIP archive, unzip it first. See the{' '}
+              <a href="/guide">download guides</a>.
             </p>
           </>
         ),
@@ -53,7 +51,8 @@ const sections = [
             </p>
             <p>
               Your device looks for matches in published research. The guided tour introduces five
-              traits to help you get started.
+              traits to help you get started. Read{' '}
+              <a href="/science">how to interpret a match</a>.
             </p>
           </>
         ),
@@ -190,7 +189,8 @@ const sections = [
               <a href="https://docs.nillion.com/build/private-llms/overview">
                 read how nilAI protects requests
               </a>
-              . If you choose another AI provider, its own privacy practices apply.
+              . If you choose another AI provider, its own privacy practices apply.{' '}
+              <a href="/dna-ai">Compare AI options</a>.
             </p>
           </>
         ),

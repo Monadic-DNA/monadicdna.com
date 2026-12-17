@@ -1,26 +1,16 @@
-import { getFullUrl } from '@/lib/utils';
+import { metadataFor } from '@/lib/site-metadata';
 import React from 'react';
 
-export const metadata = {
-  title: 'Lightpaper',
-  description: 'Open, Secure Genomics for All',
-  openGraph: {
-    images: [
-      {
-        url: getFullUrl('/images/social/og-image-logo.png'),
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
+export const metadata = metadataFor('/lightpaper');
 
 export default function LightpaperPage() {
   return (
     <div className="min-h-screen bg-white font-['Space_Grotesk',sans-serif] tracking-wide">
       <div className="container mx-auto px-4 pt-32 md:pt-16 pb-12 relative z-10">
         <div className="max-w-3xl mx-auto">
-          {/* Header */}
+          <p className="mb-6 text-center">
+            This early proposal is archived. <a className="underline" href="/about">Read about the current app</a>.
+          </p>
           <div className="text-center mb-16">
             <h1 className="mb-6 tracking-wider">
               <div className="text-5xl md:text-6xl font-black text-darkMain mb-2 tracking-tight relative">
@@ -46,7 +36,7 @@ export default function LightpaperPage() {
               <p className="text-[#4B5563] leading-relaxed mb-4 tracking-wide">
                 Genetic data is becoming increasingly important in healthcare with CAR-T
                 cell therapy, CRISPR and personalized medicine already enjoying early
-                successes. The costs of genetic sequencing are declining at a Moore's
+                successes. The costs of genetic sequencing are declining at a Moore&apos;s
                 law rate<sup><a href="#reference-1" id="ref-1" className="text-[#af4a8c]">[1]</a></sup>. Newborns across the world are being genetically tested by
                 law<sup><a href="#reference-2" id="ref-2" className="text-[#af4a8c]">[2]</a></sup>. The stage is set for pervasive sequencing for public health and
                 medical care. Yet, not only is there a paucity of genetic data available
@@ -109,11 +99,11 @@ export default function LightpaperPage() {
                 lifestyle insights and monetize their data.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                The app uses fully homomorphic encryption (FHE) to encrypt the user's
+                The app uses fully homomorphic encryption (FHE) to encrypt the user&apos;s
                 data and uploads it to our servers for now and, eventually, to a
                 decentralized store such as nilDB. Using FHE, we can run computations on
                 the server side without ever needing to decrypt the data. The results
-                are sent back to the users' app where only the user is able to look at
+                are sent back to the users&apos; app where only the user is able to look at
                 or share the results.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
@@ -125,7 +115,7 @@ export default function LightpaperPage() {
                 to maintain engagement. A marketplace of insights will also allow third
                 parties to bring in and monetize their expertise. Finally, other apps,
                 especially in health and fitness, will be able to connect their accounts
-                to their users' Monadic DNA account to combine DNA insights with other
+                to their users&apos; Monadic DNA account to combine DNA insights with other
                 datasets. For example, Whoop could recommend either sprinting or jogging
                 to their users depending on their genetic profiles.
               </p>
@@ -149,7 +139,7 @@ export default function LightpaperPage() {
                 <li>Pool creators who want to run a study or analysis</li>
                 <li>Users who want to monetize their genomic data through pool rewards</li>
                 <li>Funders such as disease communities, biohacking groups or social media groups who want to fund pools</li>
-                <li>Delegators who act on users' behalf to enroll them into pools</li>
+                <li>Delegators who act on users&apos; behalf to enroll them into pools</li>
               </ul>
               
               <div className="mb-8 flex flex-col items-center">
@@ -166,10 +156,10 @@ export default function LightpaperPage() {
               </div>
               
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                Pool creators specify the name of a pool, along with a funding amount, required attestations (for gating), premium attestations (for extra rewards), number of genomes needed, the code to be run and the visibility of the results. The creator can wholly fund the pool themselves or appeal to the community to fund it. The latter might be useful for, say, the active community of patients of the rare disease Ehlers-Danlos syndrome (EDS) where a researcher creates the pool and asks on the community forum for funding. Required attestations can be used to gate the pool to attested participants from a specific region or those with specific traits or NFTs. Premium attestations multiply rewards for holders of specified traits or NFTs so that an EDS pool can, for example, incentivize sufficient participation by actual EDS patients. The research pool's visibility controls whether the results of the research pool are public, gated or private.  When users sign up, they may be required to fill in a questionnaire to provide metadata for research purposes. Once a pool is fully funded and the required number of genomes is locked in, the code is executed, the results are attested and tokens are paid out to the pool creator, participants and the token holders of the underlying protocol.
+                Pool creators specify the name of a pool, along with a funding amount, required attestations (for gating), premium attestations (for extra rewards), number of genomes needed, the code to be run and the visibility of the results. The creator can wholly fund the pool themselves or appeal to the community to fund it. The latter might be useful for, say, the active community of patients of the rare disease Ehlers-Danlos syndrome (EDS) where a researcher creates the pool and asks on the community forum for funding. Required attestations can be used to gate the pool to attested participants from a specific region or those with specific traits or NFTs. Premium attestations multiply rewards for holders of specified traits or NFTs so that an EDS pool can, for example, incentivize sufficient participation by actual EDS patients. The research pool&apos;s visibility controls whether the results of the research pool are public, gated or private.  When users sign up, they may be required to fill in a questionnaire to provide metadata for research purposes. Once a pool is fully funded and the required number of genomes is locked in, the code is executed, the results are attested and tokens are paid out to the pool creator, participants and the token holders of the underlying protocol.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                This app will provisionally use various technologies provided by the Nillion project. nilDB, a decentralized encrypted database using multiparty compute (MPC), will be used to store and secure the data. nilQL, a query language, will be used to securely extract the required subsets of users' genomic data which is then deposited into trusted execution environments (TEE), where the code for pools will be run. nilAI, which integrates nilDB and TEEs out of the box, will be used for research pools which need to use AI foundation models. 
+                This app will provisionally use various technologies provided by the Nillion project. nilDB, a decentralized encrypted database using multiparty compute (MPC), will be used to store and secure the data. nilQL, a query language, will be used to securely extract the required subsets of users&apos; genomic data which is then deposited into trusted execution environments (TEE), where the code for pools will be run. nilAI, which integrates nilDB and TEEs out of the box, will be used for research pools which need to use AI foundation models.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
                 To prevent drop offs in engagement and reduce friction, we are introducing the concept of genomic delegation. While the default path is for the user to maintain complete confidentiality and control over their data, we offer those users who trust us (or any other entity within the ecosystem) the ability to delegate their data, i.e., upload a copy of their data under the control of an account controlled by the delegate. This lets the delegate find suitable pools for users and auto enroll them, thus ensuring constant rewards for users without their constant active participation. In return, the delegates earn a fraction of the rewards as a fee. Delegates compete for users based on their reputations, costs and missions.
@@ -256,7 +246,7 @@ export default function LightpaperPage() {
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
                 Apps allow users to claim their data using a predetermined claim code,
-                upon which the data is downloaded to the user's device to be encrypted
+                upon which the data is downloaded to the user&apos;s device to be encrypted
                 and stored on a nilDB cluster. Such clusters, built using Nillion blind
                 computing technology, allow data to be stored encrypted over multiple
                 database nodes using MPC technology so the security and integrity of the
@@ -267,7 +257,7 @@ export default function LightpaperPage() {
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
                 The Ikai DAO controls which queries can be run on the cluster and by
-                whom. Thus, any app which wants to operate on users' secure genetic data
+                whom. Thus, any app which wants to operate on users&apos; secure genetic data
                 will have to make a proposal to the DAO to be attested and, further,
                 have their template queries for fetching data attested as well. This
                 ensures only the minimal set of required data is shared and only
@@ -277,13 +267,13 @@ export default function LightpaperPage() {
                 governance process using onchain attestations.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                Credentialed apps such as Monadic Pools can query out the subsets of users' data that they need for processing in pools or gating access to apps, etc. For example, a research pool studying athletic performance may only need a few genetic markers. Before querying, however, apps have to reserve a trusted execution environment (TEE) which allows code to be run on data inside a secure enclave in the cloud. Once an app reserves a TEE, it gets a JWT to query out the users' data as authorized. After receiving all the data it needs for any activity, e.g. a research pool on Monadic Pools, the app executes the code inside the TEE and fetches the result. If the result is a genetic trait for a user, then the app can write it into the nilDB cluster and create a corresponding onchain attestation to validate the stored trait for other actors of the protocol.
+                Credentialed apps such as Monadic Pools can query out the subsets of users&apos; data that they need for processing in pools or gating access to apps, etc. For example, a research pool studying athletic performance may only need a few genetic markers. Before querying, however, apps have to reserve a trusted execution environment (TEE) which allows code to be run on data inside a secure enclave in the cloud. Once an app reserves a TEE, it gets a JWT to query out the users&apos; data as authorized. After receiving all the data it needs for any activity, e.g. a research pool on Monadic Pools, the app executes the code inside the TEE and fetches the result. If the result is a genetic trait for a user, then the app can write it into the nilDB cluster and create a corresponding onchain attestation to validate the stored trait for other actors of the protocol.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                A similar mechanism holds for delegation. If a user chooses an authorized delegate, their app records this onchain which enables the DAO to give carte blanche permissions for the users' nilDB data and traits to the delegate who can then use it for ecosystem actions, e.g., auto-enrolling the user in research pools on Monadic Pools.
+                A similar mechanism holds for delegation. If a user chooses an authorized delegate, their app records this onchain which enables the DAO to give carte blanche permissions for the users&apos; nilDB data and traits to the delegate who can then use it for ecosystem actions, e.g., auto-enrolling the user in research pools on Monadic Pools.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
-                Nillion's upcoming nilAI product will combine nilDB and TEEs to offer scalable and secure AI processing of encrypted data. However, if needed for better suiting our needs, we can build a bespoke solution using FHE for secure storage and computation. 
+                Nillion&apos;s upcoming nilAI product will combine nilDB and TEEs to offer scalable and secure AI processing of encrypted data. However, if needed for better suiting our needs, we can build a bespoke solution using FHE for secure storage and computation.
               </p>
               <p className="text-[#4B5563] leading-relaxed mb-4">
                 There is an alternate data flow using fully homomorphic encryption and decentralized storage for the Monadic Vault rollout but, for the sake of simplicity, this information is being omitted. Note that the Monadic Vault app will be using the alternate flow until the Ikai protocol is ready.
@@ -307,8 +297,8 @@ export default function LightpaperPage() {
               <ul className="list-disc pl-6 text-[#4B5563] space-y-2 mb-4">
                 <li>Apps that combine genetic insights with other biomarkers to provide holistic advice</li>
                 <li>Dating apps which match people based on compatible fun traits</li>
-                <li>Video games in which a gamer's character is based on their traits</li>
-                <li>Music generation based on people's genetic sequences</li>
+                <li>Video games in which a gamer&apos;s character is based on their traits</li>
+                <li>Music generation based on people&apos;s genetic sequences</li>
                 <li>AI agents that use genetic traits and other health data to offer custom insights to users</li>
               </ul>
               
@@ -323,7 +313,7 @@ export default function LightpaperPage() {
                 other industrialized nations and will soon also be true in populous
                 countries such as India and China as sequencing costs fall. Not only are
                 millions of children now being sequenced but this data is required to be
-                held by the state well into these children's adulthoods. It is only a
+                held by the state well into these children&apos;s adulthoods. It is only a
                 matter of time before state-run data stores are breached amidst public
                 uproar. The end-to-end encryption flow pioneered by Monadic DNA will
                 then be adopted to minimize these breaches and keep the data secure
@@ -357,7 +347,7 @@ export default function LightpaperPage() {
                 cutting-edge encryption to create an open protocol which can unlock the
                 latent potential of sensitive genomic data. We aim to facilitate an app
                 ecosystem consisting of two-sided marketplaces, user-friendly personal
-                genomics apps and many other novel applications we can't yet conceive
+                genomics apps and many other novel applications we can&apos;t yet conceive
                 of. The success of the protocol can come from the general utility of the
                 ecosystem, the success of a single successful application or the
                 development of novel IP which enables outsized returns from billions

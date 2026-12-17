@@ -1,58 +1,63 @@
-import { getFullUrl } from '@/lib/utils';
+import Image from 'next/image';
+import step1 from '../../../../../public/images/guide/23andme/step-1.png';
+import step2 from '../../../../../public/images/guide/23andme/step-2.png';
+import step3 from '../../../../../public/images/guide/23andme/step-3.png';
+import step4 from '../../../../../public/images/guide/23andme/step-4.png';
+import step5 from '../../../../../public/images/guide/23andme/step-5.png';
+import step6 from '../../../../../public/images/guide/23andme/step-6.png';
+import step7 from '../../../../../public/images/guide/23andme/step-7.png';
+import step8 from '../../../../../public/images/guide/23andme/step-8.png';
+import { metadataFor } from '@/lib/site-metadata';
 
-export const metadata = {
-  title: 'Download 23andMe Data',
-  description: 'Instructions for downloading your raw DNA data from 23andMe',
-  openGraph: {
-    images: [
-      {
-        url: getFullUrl('/images/social/og-image-logo.png'),
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-};
+export const metadata = metadataFor('/guide/23andme');
 
 export default function Download23andMePage() {
   const steps = [
     {
+      image: step1,
       title: 'Sign in',
       text: 'First, go to the 23andMe website or app on your computer and log in to your account',
     },
     {
+      image: step2,
       title: 'Find the download option',
       text: 'Click your profile image or name, usually in the top corner, then select "Browse Raw Data" in the menu that appears.',
     },
     {
+      image: step3,
       title: 'Ask to download',
       text: 'On the "Browse Raw Data" page, click the "Download" button.',
     },
     {
+      image: step4,
       title: 'Read the important stuff',
       text: 'Review the information shown about what you are downloading.',
     },
     {
+      image: step5,
       title: 'Consent',
       text: 'Check the box confirming you understand and agree to proceed.',
     },
     {
+      image: step6,
       title: 'Submit the request',
       text: 'Click the "Submit Request" button to begin data preparation.',
     },
     {
+      image: step7,
       title: 'Wait for the email',
       text: '23andMe will email you when your data is ready. This might take a little while.',
     },
     {
+      image: step8,
       title: 'Download from the email',
-      text: 'Click the link or attachment in the email to download your DNA file.',
+      text: 'Return to 23andMe and download your file from the raw data page.',
     },
   ];
 
   return (
     <div className="min-h-screen bg-white font-['Space_Grotesk',sans-serif] tracking-wide">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 pb-12 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-16 pb-12 relative z-10">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-darkMain tracking-tight mb-4">
@@ -76,8 +81,9 @@ export default function Download23andMePage() {
                 <p className="mb-4">{step.text}</p>
 
                 <div className="flex flex-col items-center">
-                  <img
-                    src={`/images/guide/23andme/step-${index + 1}.png`}
+                  <Image
+                    src={step.image}
+                    sizes="(max-width: 800px) 100vw, 800px"
                     alt={`Step ${index + 1} - ${step.title}`}
                     className="w-full max-w-[800px] rounded-t-lg border border-b-0 border-[#af4a8c]/10"
                   />
@@ -89,10 +95,8 @@ export default function Download23andMePage() {
             ))}
 
             <p className="text-[#4B5563] leading-relaxed mt-8 tracking-wide">
-              That’s it! You now have a copy of your raw DNA data. The downloaded file will be in a
-              plain text format containing letters and numbers that represent your genetic code. Be
-              sure to keep this file secure. You are now ready to use it with{' '}
-              <span className="font-semibold text-darkMain">MonadicDNA</span>!
+              If you received a ZIP archive, extract the text file and keep both copies secure.{' '}
+              <a href="/23andme" className="underline">Explore traits with your 23andMe file</a>.
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { metadataFor } from '@/lib/site-metadata';
 import Image from 'next/image';
 import { ArrowDown, KeyRound, Sparkles } from 'lucide-react';
 import LandingHeader from '@/components/landing-header';
@@ -8,12 +9,7 @@ import './privacy.css';
 
 export const revalidate = 300;
 
-export const metadata = {
-  title: 'Your privacy and our privacy policy | Monadic DNA',
-  description:
-    'See where your DNA file stays, what happens when you use AI, and how to save or delete your results. Read the full Monadic DNA privacy policy.',
-  alternates: { canonical: 'https://monadicdna.com/privacy' },
-};
+export const metadata = metadataFor('/privacy');
 
 const questions = [
   {

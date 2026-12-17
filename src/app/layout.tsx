@@ -1,4 +1,5 @@
-import "@/app/globals.css";
+import StructuredData from '@/components/StructuredData';
+import '@/app/globals.css';
 
 export default function RootLayout({
   children,
@@ -8,6 +9,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <StructuredData />
         {children}
       </body>
     </html>

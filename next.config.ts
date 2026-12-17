@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: '/vault', destination: '/private-dna-analysis', permanent: true },
+      { source: '/batcher', destination: '/faq#sample-collection', permanent: true },
+      { source: '/security', destination: '/privacy', permanent: true },
+      { source: '/try', destination: '/analyze-dna', permanent: true },
+      { source: '/for-developers', destination: '/about#source', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

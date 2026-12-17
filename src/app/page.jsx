@@ -1,26 +1,16 @@
+import { ReadingLinks } from '@/components/reading';
 import { Smartphone } from 'lucide-react';
 import Image from 'next/image';
 import LandingHeader from '@/components/landing-header';
-import { siteMetadata } from '@/lib/site-metadata';
+import { SoftwareData } from '@/components/StructuredData';
+import { metadataFor } from '@/lib/site-metadata';
 import ScreenshotCarousel from '@/components/screenshot-carousel';
 import DataScene from '@/components/data-scene';
 import StoryPreview from '@/components/story-preview';
 import './landing.css';
 import { socialLinks, blog, testingForm, webApp, androidApp, sampleDNA } from '@/lib/app-links';
 
-export async function generateMetadata() {
-  const metadata = await siteMetadata();
-  const title = 'Monadic DNA | Explore your DNA privately';
-  const description =
-    'Explore your traits on your own device without giving us your name, opening an account or uploading your DNA file. Ask private AI about your results.';
-  return {
-    ...metadata,
-    title,
-    description,
-    openGraph: { ...metadata.openGraph, title, description },
-    twitter: { ...metadata.twitter, title, description },
-  };
-}
+export const metadata = metadataFor('/');
 
 function PlatformLinks({ hero = false }) {
   return (
@@ -121,6 +111,7 @@ export default function Home() {
     <>
       <div className="landing min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
         <LandingHeader />
+        <SoftwareData />
 
         <main className="flex-1">
           <section className="bg-light-surface-bright text-light-on-surface py-section-sm md:py-section-lg lg:py-16 border-b border-light-outline-variant">
@@ -534,6 +525,10 @@ export default function Home() {
               <PlatformLinks />
             </div>
           </section>
+          <ReadingLinks paths={[
+            '/analyze-dna', '/private-dna-analysis', '/23andme', '/ancestrydna',
+            '/dna-ai', '/science', '/alternatives/promethease', '/about',
+          ]} />
         </main>
 
         <footer className="bg-light-inverse-surface text-light-inverse-on-surface py-section-sm border-t border-dark-outline-variant">
@@ -590,6 +585,12 @@ export default function Home() {
                     className="font-body text-body-md text-light-inverse-on-surface hover:underline"
                   >
                     Privacy policy
+                  </a>
+                  <a
+                    href="/terms"
+                    className="font-body text-body-md text-light-inverse-on-surface hover:underline"
+                  >
+                    Terms of service
                   </a>
                   <a
                     href="/press"
