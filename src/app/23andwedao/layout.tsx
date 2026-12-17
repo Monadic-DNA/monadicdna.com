@@ -1,4 +1,3 @@
-import "@/app/globals.css";
 import AndWeDAOFooter from "@/components/23andwedao-footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { getFullUrl } from "@/lib/utils";
@@ -66,14 +65,10 @@ export default function AndWeDAOLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <GoogleAnalytics />
-      </head>
-      <body className={`${unbounded.variable} ${inter.variable} antialiased`}>
-        {children}
-        <AndWeDAOFooter/>
-      </body>
-    </html>
+    <div className={`${unbounded.variable} ${inter.variable} antialiased`}>
+      <GoogleAnalytics />
+      {children}
+      <AndWeDAOFooter />
+    </div>
   );
-} 
+}

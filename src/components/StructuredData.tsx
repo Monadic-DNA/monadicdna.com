@@ -1,4 +1,5 @@
 'use client';
+import { socialLinks } from '@/lib/app-links';
 
 export default function StructuredData() {
   const organizationSchema = {
@@ -10,11 +11,7 @@ export default function StructuredData() {
     logo: 'https://monadicdna.com/images/logo.png',
     description: 'Privacy-first genomics and DNA analysis platform',
     foundingDate: '2023',
-    sameAs: [
-      'https://x.com/monadicdna',
-      'https://bsky.app/profile/monadicdna.bsky.social',
-      'https://www.linkedin.com/company/monadichealth/',
-    ],
+    sameAs: [socialLinks.X, socialLinks.Bluesky],
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'hello@monadicdna.com',

@@ -1,4 +1,5 @@
 "use client"
+import { socialLinks } from '@/lib/app-links';
 
 import Link from "next/link";
 
@@ -19,7 +20,7 @@ export default function AndWeDAOFooter() {
   
           <div className="flex my-8 gap-4 justify-center">
             <Link
-              href="https://x.com/monadicdna"
+              href={socialLinks.X}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 bg-white rounded-full flex justify-center items-center hover:bg-gray-100 transition-colors"
@@ -102,7 +103,7 @@ export default function AndWeDAOFooter() {
               <Link
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://x.com/monadicdna"
+                href={socialLinks.X}
                 className="p-2 bg-white rounded-full flex justify-center items-center hover:bg-gray-100 transition-colors"
               >
                 <svg

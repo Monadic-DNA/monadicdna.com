@@ -56,7 +56,7 @@ export default function Footer() {
               <h2 className="text-2xl font-bold">Monadic DNA</h2>
               <div className="flex gap-4">
                 {/* Social media links */}
-                {["X", "Butterfly", "Mail", "Linkedin"].map((social, index) => (
+                {["X", "Butterfly", "Mail"].map((social, index) => (
                   <Link
                     key={social}
                     href="#"
