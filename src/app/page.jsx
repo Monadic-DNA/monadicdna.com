@@ -189,8 +189,8 @@ export default function Home() {
                   </h1>
 
                   <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty">
-                    What does your DNA say about your sleep or the foods you love? Explore on your
-                    own device without giving us your name or uploading your DNA file.{' '}
+                    What does your DNA really say about you? Find out on your own device
+                    without compromising your anonymity, privacy or security.{' '}
                     <a
                       href="#private-ai"
                       className="text-landing-accent underline underline-offset-4"
@@ -296,7 +296,7 @@ export default function Home() {
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                     “Why is my sister so much taller than I am?” Ask private AI about your results
-                    without having to send us your DNA file.
+                    without having to send us your DNA.
                   </p>
                 </article>
 
@@ -342,7 +342,7 @@ export default function Home() {
                   </header>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                     Start with a report on your traits. If a finding catches your eye, you can see
-                    how many people took part in the study and read the original paper.
+                    how many people took part in the study and read the original paper on PubMed.
                   </p>
                 </article>
               </div>
@@ -362,8 +362,8 @@ export default function Home() {
                   Your DNA belongs to you.
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-                  Your phone or computer compares your DNA with published research. You can see your
-                  matches without sending us a copy of your DNA file.
+                  Your own device compares your DNA with published research. You can see your
+                  matches without sending us a copy of your DNA file. We never see or sell your data.
                 </p>
               </div>
 
@@ -392,9 +392,8 @@ export default function Home() {
                     <h3 className="font-headline text-title-lg">How private AI works</h3>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    When you choose nilAI, your device sends your question and relevant results over
-                    an encrypted connection. A protected space on the server keeps the conversation
-                    hidden from the people who run it.
+                    Your question and results are processed inside a nilAI
+                    trusted execution environment (TEE), hiding them from the AI operators.
                   </p>
                 </div>
 
