@@ -1,12 +1,11 @@
+import { Smartphone } from 'lucide-react';
 import Image from 'next/image';
-import GoogleAnalytics from '@/components/GoogleAnalytics';
-import StructuredData from '@/components/StructuredData';
+import LandingHeader from '@/components/landing-header';
 import { siteMetadata } from '@/lib/site-metadata';
 import ScreenshotCarousel from '@/components/screenshot-carousel';
 import StoryPreview from '@/components/story-preview';
 import './landing.css';
-const testingForm =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdHFDpsyU0t6PlaXEkbHX-pwF_y7icuPJeOHyGHMDpe11XigQ/viewform';
+import { testingForm, webApp, iosApp, androidApp, sampleDNA } from '@/lib/app-links';
 
 export async function generateMetadata() {
   const metadata = await siteMetadata();
@@ -26,10 +25,24 @@ function PlatformLinks({ hero = false }) {
   return (
     <>
       <div
-        className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start' : ''}`}
+        className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start lg:max-xl:gap-2 lg:max-xl:[&>a]:w-40' : ''}`}
       >
         <a
-          href="https://play.google.com/store/apps/details?id=com.monadicdna.explorer"
+          href={iosApp}
+          aria-label="Try Monadic DNA for iOS on TestFlight"
+          className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <Smartphone size={22} className="shrink-0" aria-hidden="true" />
+          <span className="flex flex-col items-start leading-none text-left">
+            <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
+              TRY ON iOS
+            </span>
+            <span className="font-headline text-title-md text-light-on-primary">TestFlight</span>
+          </span>
+        </a>
+
+        <a
+          href={androidApp}
           aria-label="Get it on Google Play"
           className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
@@ -71,7 +84,7 @@ function PlatformLinks({ hero = false }) {
         </a>
 
         <a
-          href="https://explorer.monadicdna.com/"
+          href={webApp}
           aria-label="Open Monadic DNA in your browser"
           className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
         >
@@ -89,10 +102,7 @@ function PlatformLinks({ hero = false }) {
       <div
         className={`flex flex-col items-center gap-2 text-sm text-light-on-surface-variant ${hero ? 'lg:items-start' : ''}`}
       >
-        <a
-          href="https://explorer.monadicdna.com/dna-chat?sample=1"
-          className="font-title text-landing-accent underline underline-offset-4"
-        >
+        <a href={sampleDNA} className="font-title text-landing-accent underline underline-offset-4">
           Try with sample DNA
         </a>
         <p>
@@ -109,75 +119,8 @@ function PlatformLinks({ hero = false }) {
 export default function Home() {
   return (
     <>
-      <GoogleAnalytics />
-      <StructuredData />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
-        rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-        rel="stylesheet"
-      />
       <div className="landing min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
-        <header className="sticky top-0 z-40 bg-light-surface-bright border-b border-light-outline-variant">
-          <div className="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-2 md:gap-gutter-lg">
-            <a
-              href="#"
-              className="inline-flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-[4px]"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-light-primary"
-              >
-                <path
-                  d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinejoin="round"
-                ></path>
-                <circle cx="12" cy="12" r="2.25" fill="currentColor"></circle>
-              </svg>
-              <span className="font-headline text-title-lg text-light-on-surface max-[365px]:text-base whitespace-nowrap">
-                Monadic DNA
-              </span>
-            </a>
-
-            <nav
-              aria-label="Primary navigation"
-              className="flex items-center gap-gutter-md md:gap-gutter-xl max-[365px]:gap-2"
-            >
-              <a
-                href="#explorer"
-                className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
-              >
-                Tour
-              </a>
-              <a
-                href="#capabilities"
-                className="hidden md:inline font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
-              >
-                Features
-              </a>
-              <a
-                href="#privacy"
-                className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
-              >
-                Privacy
-              </a>
-              <a
-                href="#faq"
-                className="font-label text-label-sm md:text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change"
-              >
-                FAQ
-              </a>
-            </nav>
-          </div>
-        </header>
+        <LandingHeader />
 
         <main className="flex-1">
           <section className="bg-light-surface-bright text-light-on-surface py-section-sm md:py-section-lg lg:py-16 border-b border-light-outline-variant">
@@ -189,8 +132,8 @@ export default function Home() {
                   </h1>
 
                   <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant md:max-w-prose text-pretty">
-                    What does your DNA really say about you? Find out on your own device
-                    without compromising your anonymity, privacy or security.{' '}
+                    What does your DNA really say about you? Find out on your own device without
+                    compromising your anonymity, privacy or security.{' '}
                     <a
                       href="#private-ai"
                       className="text-landing-accent underline underline-offset-4"
@@ -363,7 +306,8 @@ export default function Home() {
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
                   Your own device compares your DNA with published research. You can see your
-                  matches without sending us a copy of your DNA file. We never see or sell your data.
+                  matches without sending us a copy of your DNA file. We never see or sell your
+                  data.
                 </p>
               </div>
 
@@ -392,8 +336,8 @@ export default function Home() {
                     <h3 className="font-headline text-title-lg">How private AI works</h3>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Your question and results are processed inside a nilAI
-                    trusted execution environment (TEE), hiding them from the AI operators.
+                    Your question and results are processed inside a nilAI trusted execution
+                    environment (TEE), hiding them from the AI operators.
                   </p>
                 </div>
 
@@ -493,10 +437,15 @@ export default function Home() {
                   <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
                     Your DNA file stays on your device while the app looks for matches. If you use
                     AI, your chosen provider can receive your questions, chat history, relevant
-                    results, profile details and attachments. Other providers may handle this
-                    information differently from nilAI. Research searches can also send queries to
-                    Monadic DNA’s servers. On Android, you can choose to back up an encrypted copy
-                    of your data to Google Drive.
+                    results, profile details and attachments. You can also{' '}
+                    <a
+                      href="/faq#ai-providers"
+                      className="text-landing-accent underline underline-offset-4"
+                    >
+                      use Hugging Face or run AI locally with Ollama
+                    </a>
+                    . Research searches can also send queries to Monadic DNA’s servers. Optional
+                    encrypted sync uses iCloud on iPhone and Google Drive on Android.
                   </p>
                 </details>
 
@@ -511,7 +460,7 @@ export default function Home() {
                     </span>
                   </summary>
                   <p className="mt-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
-                    Yes. In the Android app, you can turn on a daily notification about one trait, a
+                    Yes. On your phone, you can turn on a daily notification about one trait, a
                     weekly digest of your highlights, or both.
                   </p>
                 </details>
@@ -544,7 +493,7 @@ export default function Home() {
 
               <div className="pt-gutter-xs">
                 <a
-                  href="https://monadicdna.com/faq"
+                  href="/faq"
                   className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-landing-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-[4px]"
                 >
                   <span>Read all FAQs</span>
@@ -596,7 +545,7 @@ export default function Home() {
                   </span>
                 </div>
                 <p className="font-body text-body-md text-dark-on-surface-variant max-w-sm">
-                  Explore your DNA privately on your phone or computer.
+                  Explore your DNA privately on iOS, Android and the web.
                 </p>
               </div>
 
@@ -612,7 +561,7 @@ export default function Home() {
                     Blog
                   </a>
                   <a
-                    href="#faq"
+                    href="/faq"
                     className="font-body text-body-md text-light-inverse-on-surface hover:underline"
                   >
                     FAQ
