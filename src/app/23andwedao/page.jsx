@@ -9,6 +9,13 @@ import {
 import Link from "next/link";
 import React from 'react';
 
+// Keep the initial positions identical on the server and in the browser.
+const floatingPositions = [
+  [7, 12], [39, 7], [82, 17], [20, 34],
+  [61, 27], [91, 46], [46, 51], [5, 64],
+  [72, 69], [29, 82], [57, 90], [89, 85],
+];
+
 const AnimatedBackground = () => {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-white">
@@ -23,15 +30,15 @@ const AnimatedBackground = () => {
       
       {/* Floating Emojis */}
       <div className="absolute inset-0">
-        {[...Array(12)].map((_, i) => (
+        {floatingPositions.map(([left, top], i) => (
           <div
             key={i}
             className="absolute text-4xl animate-float"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${15 + Math.random() * 15}s`,
+              left: `${left}%`,
+              top: `${top}%`,
+              animationDelay: `${i * 0.4}s`,
+              animationDuration: `${15 + i}s`,
               opacity: 0.2,
             }}
           >
@@ -80,7 +87,7 @@ const FAQSection = () => {
           <AccordionContent className="bg-white">
             <div className="p-4">
               <p className="text-[#4B5563] leading-relaxed tracking-wide">
-                The DAO is aiming to pool at least $50M in USDC to have a fair and credible shot at acquiring and securing 23andMe data. On 28 February, 23andMe's market cap was $59M.
+                The DAO is aiming to pool at least $50M in USDC to have a fair and credible shot at acquiring and securing 23andMe data. On 28 February, 23andMe&apos;s market cap was $59M.
               </p>
             </div>
           </AccordionContent>
@@ -101,12 +108,12 @@ const FAQSection = () => {
         
         <AccordionItem value="item-3" className="border border-[#af4a8c]/10 rounded-lg overflow-hidden">
           <AccordionTrigger className="flex justify-between items-center w-full p-4 text-left bg-[#af4a8c]/5 hover:bg-[#af4a8c]/10 transition-colors duration-200 no-underline">
-            <h2 className="text-sm md:text-base font-bold text-darkMain">What if the DAO's bid doesn't go through?</h2>
+            <h2 className="text-sm md:text-base font-bold text-darkMain">What if the DAO&apos;s bid doesn&apos;t go through?</h2>
           </AccordionTrigger>
           <AccordionContent className="bg-white">
             <div className="p-4">
               <p className="text-[#4B5563] leading-relaxed tracking-wide">
-                Suppose the acquisition does not go through for any reason, such as if the bid is rejected, blocked, or the deal just doesn't come together. In that case, all participants will be refunded their contributions, less legal, administrative and technical costs of putting together the bid.
+                Suppose the acquisition does not go through for any reason, such as if the bid is rejected, blocked, or the deal just doesn&apos;t come together. In that case, all participants will be refunded their contributions, less legal, administrative and technical costs of putting together the bid.
               </p>
             </div>
           </AccordionContent>
@@ -158,7 +165,7 @@ const FAQSection = () => {
           <AccordionContent className="bg-white">
             <div className="p-4">
               <p className="text-[#4B5563] leading-relaxed tracking-wide">
-                Yes, pooling will either occur on a platform with KYC or KYC from a reputed provider will be applied after and any unverified funds will be returned minus network fees. 23andMe is an American company that has filed for bankruptcy. To make a valid and serious bid, we need to ensure the soundness of funds in this community effort and the DAO's standing as a serious and credible participant in the auction process.
+                Yes, pooling will either occur on a platform with KYC or KYC from a reputed provider will be applied after and any unverified funds will be returned minus network fees. 23andMe is an American company that has filed for bankruptcy. To make a valid and serious bid, we need to ensure the soundness of funds in this community effort and the DAO&apos;s standing as a serious and credible participant in the auction process.
               </p>
             </div>
           </AccordionContent>
@@ -229,7 +236,7 @@ export default function AndWeDAOPage() {
                 </span>
               </div>
               <div className="text-xl md:text-2xl text-[#4B5563] font-light mt-3 flex items-center justify-center">
-                We're buying 23andMe and it will be governed by the people
+                We&apos;re buying 23andMe and it will be governed by the people
               </div>
             </h1>
           </div>
@@ -238,11 +245,11 @@ export default function AndWeDAOPage() {
           <div className="prose prose-lg max-w-none">
             <section className="mb-12">
               <h2 className="text-2xl font-bold mb-6 text-darkMain tracking-wider">
-                So, what's going on?
+                So, what&apos;s going on?
               </h2>
 
               <p className="text-[#4B5563] leading-relaxed mb-4 tracking-wide">
-                We're buying 23andMe. 
+                We&apos;re buying 23andMe.
               </p>
 
               <p className="text-[#4B5563] leading-relaxed mb-4 tracking-wide">
@@ -292,7 +299,7 @@ export default function AndWeDAOPage() {
               </h2>
 
               <p className="text-[#4B5563] leading-relaxed mb-6 tracking-wide">
-                Genomic data is especially sensitive and can be weaponized against people if there are no guardrails. If a DAO does not step in, 15 million users' data will end up in the hands of private equity or similar actors with no accountability to the people. Giving everyday people an opportunity to have a say in the handling of their data is therefore an absolute necessity. Having said that, bringing the data and computation under encryption will allow the DAO to bring new insights to users and new ways to bring the data to community use.
+                Genomic data is especially sensitive and can be weaponized against people if there are no guardrails. If a DAO does not step in, 15 million users&apos; data will end up in the hands of private equity or similar actors with no accountability to the people. Giving everyday people an opportunity to have a say in the handling of their data is therefore an absolute necessity. Having said that, bringing the data and computation under encryption will allow the DAO to bring new insights to users and new ways to bring the data to community use.
               </p>
 
               <h2 className="text-2xl font-bold mb-6 text-darkMain">
@@ -300,7 +307,7 @@ export default function AndWeDAOPage() {
               </h2>
 
               <p className="text-[#4B5563] leading-relaxed mb-4 tracking-wide">
-                Decentralization and cryptocurrency (web3) have created structures that allow people to self-govern with unparalleled levels of autonomy and freedom. It's fitting that we use this technology to band together to protect our DNA data.
+                Decentralization and cryptocurrency (web3) have created structures that allow people to self-govern with unparalleled levels of autonomy and freedom. It&apos;s fitting that we use this technology to band together to protect our DNA data.
               </p>
 
               <div className="bg-[#af4a8c]/5 rounded-lg p-6 text-center border border-[#af4a8c]/10 my-12">

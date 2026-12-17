@@ -1,4 +1,3 @@
-import "@/app/globals.css";
 import Footer from "@/components/footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import StructuredData from "@/components/StructuredData";
@@ -25,20 +24,14 @@ export default function MainLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <GoogleAnalytics />
-        <StructuredData />
-      </head>
-      <body
-        className={`${unbounded.variable} ${inter.variable} antialiased`}
-      >
-        <NavbarMobile/>
-        <NavbarDesktop/>
-        <NavPill/>
-        {children}
-        <Footer/>
-      </body>
-    </html>
+    <div className={`${unbounded.variable} ${inter.variable} antialiased`}>
+      <GoogleAnalytics />
+      <StructuredData />
+      <NavbarMobile />
+      <NavbarDesktop />
+      <NavPill />
+      {children}
+      <Footer />
+    </div>
   );
-} 
+}

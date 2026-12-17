@@ -1,3 +1,4 @@
+import { androidApp } from "@/lib/app-links";
 import BlindComputation from "@/components/blind-computation";
 import Faq from "@/components/faq";
 import Features from "@/components/features";
@@ -26,21 +27,19 @@ export default function VaultPage() {
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button
+              type="button"
+              disabled
+              className="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg cursor-not-allowed font-medium text-sm md:text-base"
+            >
+              iOS coming soon
+            </button>
             <a
-              href="https://testflight.apple.com/join/KnPAc4zz"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={androidApp}
               className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm md:text-base"
             >
-              Join TestFlight Alpha (iOS)
+              Get it on Google Play
             </a>
-
-            <button
-              disabled
-              className="bg-gray-300 text-gray-600 px-6 py-3 rounded-lg cursor-not-allowed font-medium text-sm md:text-base"
-            >
-              Coming Soon on Android
-            </button>
           </div>
         </div>
       </main>

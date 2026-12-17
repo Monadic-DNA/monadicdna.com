@@ -6,7 +6,7 @@ import ScreenshotCarousel from '@/components/screenshot-carousel';
 import DataScene from '@/components/data-scene';
 import StoryPreview from '@/components/story-preview';
 import './landing.css';
-import { socialLinks, blog, testingForm, webApp, iosApp, androidApp, sampleDNA } from '@/lib/app-links';
+import { socialLinks, blog, testingForm, webApp, androidApp, sampleDNA } from '@/lib/app-links';
 
 export async function generateMetadata() {
   const metadata = await siteMetadata();
@@ -26,21 +26,20 @@ function PlatformLinks({ hero = false }) {
   return (
     <>
       <div
-        className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start lg:max-xl:gap-2 lg:max-xl:[&>a]:w-40' : ''}`}
+        className={`flex flex-col items-center justify-center gap-gutter-sm pt-gutter-xs w-full md:flex-row md:flex-wrap md:gap-gutter-md md:pt-gutter-sm ${hero ? 'lg:justify-start lg:max-xl:gap-2 lg:max-xl:[&>*]:w-40' : ''}`}
       >
-        <a
-          href={iosApp}
-          aria-label="Try Monadic DNA for iOS on TestFlight"
-          className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        <button
+          type="button"
+          disabled
+          aria-label="iOS coming soon"
+          className="inline-flex items-center justify-center gap-gutter-sm w-44 h-12 px-3 rounded-[8px] bg-light-surface-container text-light-on-surface-variant cursor-not-allowed"
         >
           <Smartphone size={22} className="shrink-0" aria-hidden="true" />
           <span className="flex flex-col items-start leading-none text-left">
-            <span className="font-landing-mono text-label-sm text-dark-on-surface-variant">
-              TRY ON iOS
-            </span>
-            <span className="font-headline text-title-md text-light-on-primary">TestFlight</span>
+            <span className="font-landing-mono text-label-sm">iOS</span>
+            <span className="font-headline text-title-md">Coming soon</span>
           </span>
-        </a>
+        </button>
 
         <a
           href={androidApp}
@@ -563,7 +562,7 @@ export default function Home() {
                   </span>
                 </div>
                 <p className="font-body text-body-md text-dark-on-surface-variant max-w-sm">
-                  Explore your DNA privately on iOS, Android and the web.
+                  Explore your DNA privately on Android and the web. Coming soon to iOS.
                 </p>
               </div>
 
@@ -599,7 +598,7 @@ export default function Home() {
                     Press
                   </a>
                   <a
-                    href="#capabilities"
+                    href="/guide"
                     className="font-body text-body-md text-light-inverse-on-surface hover:underline"
                   >
                     Step-by-Step Guide
