@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { pages } from '@/lib/pages';
-import { androidApp, sampleDNA, webApp } from '@/lib/app-links';
+import { iosBeta, androidApp, sampleDNA, webApp } from '@/lib/app-links';
 
 export function ReadingLinks({ paths }) {
   return (
@@ -63,6 +63,9 @@ export default function Reading({ path, intro, children, related }) {
         </a>
         <a className="underline underline-offset-4" href={androidApp}>
           Get it on Google Play
+        </a>
+        <a className="underline underline-offset-4" href={iosBeta}>
+          Join the iOS Beta
         </a>
       </div>
       <ReadingLinks paths={related} />
