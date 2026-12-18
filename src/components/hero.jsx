@@ -1,4 +1,4 @@
-import { androidApp } from "@/lib/app-links";
+import { iosBeta, androidApp } from "@/lib/app-links";
 export default function Hero() {
   return (
     <div className="">
@@ -28,13 +28,12 @@ className='block md:hidden mb-3 text-balance max-w-5xl sm:text-xl text-sm md:tex
           </p>
 
           <div className='mt-6 flex flex-col sm:flex-row gap-4 justify-center items-center'>
-            <button
-              type="button"
-              disabled
-              className="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg cursor-not-allowed font-medium text-sm md:text-base"
+            <a
+              href={iosBeta}
+              className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm md:text-base"
             >
-              iOS coming soon
-            </button>
+              Join the iOS Beta
+            </a>
             <a
               href={androidApp}
               className="bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium text-sm md:text-base"

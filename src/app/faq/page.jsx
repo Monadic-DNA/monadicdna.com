@@ -1,6 +1,6 @@
 import { metadataFor } from '@/lib/site-metadata';
 import LandingHeader from '@/components/landing-header';
-import { testingForm, webApp, sampleDNA } from '@/lib/app-links';
+import { iosBeta, testingForm, webApp, sampleDNA } from '@/lib/app-links';
 import Question from './question';
 import '../landing.css';
 
@@ -19,6 +19,17 @@ const sections = [
             Yes. <a href={sampleDNA}>Try the web app with sample DNA</a> to see real examples of
             research matches and ask questions in Chat. If you already have results open, the app
             keeps those in place.
+          </p>
+        ),
+      },
+      {
+        id: 'ios-beta',
+        question: 'How do I try Monadic DNA on my iPhone or iPad?',
+        answer: (
+          <p>
+            Install TestFlight from the App Store, then open the{' '}
+            <a href={iosBeta}>Monadic DNA beta invitation</a> on your iPhone or iPad.
+            Accept the invitation and tap Install.
           </p>
         ),
       },

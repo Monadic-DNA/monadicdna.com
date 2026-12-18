@@ -1,4 +1,4 @@
-import { androidApp, socialLinks, webApp } from '@/lib/app-links';
+import { iosBeta, androidApp, socialLinks, webApp } from '@/lib/app-links';
 import { origin, pages } from '@/lib/pages';
 
 const publisher = origin + '/#publisher';
@@ -50,9 +50,9 @@ export function SoftwareData() {
         name: 'Monadic DNA',
         description: pages['/'].description,
         applicationCategory: 'EducationalApplication',
-        operatingSystem: ['Android', 'Web'],
+        operatingSystem: ['Android', 'iOS (TestFlight beta)', 'Web'],
         url: webApp,
-        installUrl: androidApp,
+        installUrl: [androidApp, iosBeta],
         publisher: { '@id': publisher },
         offers: {
           '@type': 'Offer',
